@@ -69,6 +69,9 @@ Do not rely on consumers importing private source paths.
     output.
 -   `@base-ui/react`: runtime dependency because the library's
     components use it.
+-   `@tabler/icons-react`: runtime dependency for internal control
+    glyphs (chevrons, checkmarks, clear/close icons, steppers). It is
+    externalized from the bundle; consumers do not install it separately.
 -   `cn`: runtime dependency used for class composition. The library does not
     use `clsx` or `tailwind-merge` directly.
 -   Vite, Tailwind build plugin, TypeScript, testing libraries, and

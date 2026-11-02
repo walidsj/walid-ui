@@ -1,0 +1,102 @@
+import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
+import { IconCheck, IconChevronDown, IconX } from "@tabler/icons-react";
+import type { ComponentProps, ReactNode } from "react";
+import { cn } from "../../lib/cn";
+
+export const Combobox = BaseCombobox.Root;
+export const ComboboxLabel = BaseCombobox.Label;
+export const ComboboxValue = BaseCombobox.Value;
+export const ComboboxGroup = BaseCombobox.Group;
+export const ComboboxItemIndicator = BaseCombobox.ItemIndicator;
+export const ComboboxSeparator = BaseCombobox.Separator;
+
+export function ComboboxInputGroup({ className, ...props }: ComponentProps<typeof BaseCombobox.InputGroup>) {
+  return (
+    <BaseCombobox.InputGroup
+      {...props}
+      className={cn(
+        "rounded-ui-md border-border bg-background focus-within:border-ring focus-within:ring-ring/40 relative flex h-10 w-full items-center border outline-none focus-within:ring-2",
+        className,
+      )}
+    />
+  );
+}
+
+export function ComboboxInput({ className, ...props }: ComponentProps<typeof BaseCombobox.Input>) {
+  return (
+    <BaseCombobox.Input
+      {...props}
+      className={cn("text-foreground placeholder:text-muted-foreground h-full min-w-0 flex-1 bg-transparent px-3 text-sm outline-none", className)}
+    />
+  );
+}
+
+export function ComboboxClear({ className, ...props }: ComponentProps<typeof BaseCombobox.Clear>) {
+  return (
+    <BaseCombobox.Clear
+      {...props}
+      aria-label="Clear selection"
+      className={cn("text-muted-foreground hover:text-foreground flex h-full w-8 shrink-0 items-center justify-center text-sm outline-none", className)}
+    >
+      <IconX size={16} aria-hidden="true" />
+    </BaseCombobox.Clear>
+  );
+}
+
+export function ComboboxTrigger({ className, ...props }: ComponentProps<typeof BaseCombobox.Trigger>) {
+  return (
+    <BaseCombobox.Trigger
+      {...props}
+      aria-label="Open options"
+      className={cn("text-muted-foreground hover:text-foreground flex h-full w-8 shrink-0 items-center justify-center text-sm outline-none", className)}
+    >
+      <IconChevronDown size={16} aria-hidden="true" />
+    </BaseCombobox.Trigger>
+  );
+}
+
+export interface ComboboxContentProps extends Omit<ComponentProps<typeof BaseCombobox.Popup>, "children"> {
+  children?: ComponentProps<typeof BaseCombobox.List>["children"];
+  empty?: ReactNode;
+  listClassName?: string;
+}
+
+export function ComboboxContent({ className, children, empty = "No results found.", listClassName, ...props }: ComboboxContentProps) {
+  return (
+    <BaseCombobox.Portal>
+      <BaseCombobox.Positioner sideOffset={4} className="outline-none">
+        <BaseCombobox.Popup
+          {...props}
+          className={cn(
+            "rounded-ui-lg border-border bg-background text-foreground max-h-72 min-w-[var(--anchor-width)] overflow-hidden border p-1 shadow-[0_8px_30px_rgb(0,0,0,0.12)] outline-none data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0",
+            className,
+          )}
+        >
+          <BaseCombobox.Empty className="text-muted-foreground px-2 py-3 text-sm">{empty}</BaseCombobox.Empty>
+          <BaseCombobox.List className={cn("max-h-64 overflow-y-auto overscroll-contain outline-none data-empty:p-0", listClassName)}>
+            {children}
+          </BaseCombobox.List>
+        </BaseCombobox.Popup>
+      </BaseCombobox.Positioner>
+    </BaseCombobox.Portal>
+  );
+}
+
+export function ComboboxGroupLabel({ className, ...props }: ComponentProps<typeof BaseCombobox.GroupLabel>) {
+  return <BaseCombobox.GroupLabel {...props} className={cn("text-muted-foreground px-2 py-1.5 text-xs font-medium", className)} />;
+}
+
+export function ComboboxItem({ className, children, ...props }: ComponentProps<typeof BaseCombobox.Item>) {
+  return (
+    <BaseCombobox.Item
+      {...props}
+      className={cn(
+        "data-highlighted:bg-muted rounded-ui-sm relative flex cursor-default items-center gap-2 py-1.5 pr-8 pl-2 text-sm outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50",
+        className,
+      )}
+    >
+      {children}
+      <BaseCombobox.ItemIndicator className="absolute right-2 flex"><IconCheck size={16} aria-hidden="true" /></BaseCombobox.ItemIndicator>
+    </BaseCombobox.Item>
+  );
+}

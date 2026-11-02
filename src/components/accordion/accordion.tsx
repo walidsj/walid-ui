@@ -1,0 +1,18 @@
+import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
+import { IconChevronDown } from "@tabler/icons-react";
+import type { ComponentProps } from "react";
+import { cn } from "../../lib/cn";
+
+export const Accordion = BaseAccordion.Root;
+
+export function AccordionItem({ className, ...props }: ComponentProps<typeof BaseAccordion.Item>) {
+  return <BaseAccordion.Item {...props} className={cn("border-border border-b", className)} />;
+}
+
+export function AccordionTrigger({ className, children, ...props }: ComponentProps<typeof BaseAccordion.Trigger>) {
+  return <BaseAccordion.Header className="flex"><BaseAccordion.Trigger {...props} className={cn("text-foreground focus-visible:ring-ring flex flex-1 items-center justify-between py-4 text-left text-sm font-medium outline-none focus-visible:ring-2", className)}>{children}<span className="text-muted-foreground ml-3 flex transition-transform data-[panel-open]:rotate-180" aria-hidden="true"><IconChevronDown size={16} /></span></BaseAccordion.Trigger></BaseAccordion.Header>;
+}
+
+export function AccordionContent({ className, ...props }: ComponentProps<typeof BaseAccordion.Panel>) {
+  return <BaseAccordion.Panel {...props} className={cn("text-muted-foreground overflow-hidden pb-4 text-sm", className)} />;
+}
