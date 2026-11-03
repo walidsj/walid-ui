@@ -11,7 +11,7 @@ function TabsList({ className, ...props }: ComponentProps<typeof BaseTabs.List>)
 }
 
 function TabsTrigger({ className, ...props }: ComponentProps<typeof BaseTabs.Tab>) {
-  return <BaseTabs.Tab {...props} className={cn("text-muted-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-sm focus-visible:ring-ring inline-flex items-center justify-center rounded-ui-sm px-3 py-1 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50", className)} />;
+  return <BaseTabs.Tab {...props} className={cn("text-muted-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-sm focus-visible:ring-ring inline-flex items-center justify-center rounded-ui-sm px-3 py-1 text-sm font-medium whitespace-nowrap outline-none transition-[color,background-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50", className)} />;
 }
 
 function TabsContent({ className, ...props }: ComponentProps<typeof BaseTabs.Panel>) {

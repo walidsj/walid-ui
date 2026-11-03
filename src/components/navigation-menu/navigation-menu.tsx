@@ -14,7 +14,7 @@ function NavigationMenuList({ className, ...props }: ComponentProps<typeof BaseN
 const NavigationMenuItem = BaseNavigationMenu.Item;
 
 function NavigationMenuTrigger({ className, children, ...props }: ComponentProps<typeof BaseNavigationMenu.Trigger>) {
-  return <BaseNavigationMenu.Trigger {...props} className={cn("rounded-ui-md text-foreground data-[popup-open]:bg-muted hover:bg-muted focus-visible:ring-ring inline-flex h-9 items-center gap-2 px-3 text-sm font-medium outline-none focus-visible:ring-2", className)}>{children}<BaseNavigationMenu.Icon className="text-muted-foreground flex transition-transform data-[popup-open]:rotate-180"><IconChevronDown size={16} aria-hidden="true" /></BaseNavigationMenu.Icon></BaseNavigationMenu.Trigger>;
+  return <BaseNavigationMenu.Trigger {...props} className={cn("rounded-ui-md text-foreground data-[popup-open]:bg-muted hover:bg-muted focus-visible:ring-ring inline-flex h-9 items-center gap-2 px-3 text-sm font-medium outline-none transition-[color,background-color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2", className)}>{children}<BaseNavigationMenu.Icon className="text-muted-foreground flex transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-[popup-open]:rotate-180"><IconChevronDown size={16} aria-hidden="true" /></BaseNavigationMenu.Icon></BaseNavigationMenu.Trigger>;
 }
 
 function NavigationMenuContent({ className, ...props }: ComponentProps<typeof BaseNavigationMenu.Content>) {
@@ -26,7 +26,7 @@ function NavigationMenuLink({ className, ...props }: ComponentProps<typeof BaseN
 }
 
 function NavigationMenuPopup({ className, ...props }: ComponentProps<typeof BaseNavigationMenu.Popup>) {
-  return <BaseNavigationMenu.Popup {...props} className={cn("rounded-ui-lg border-border bg-background min-w-56 border shadow-[0_8px_30px_rgb(0,0,0,0.12)] outline-none", className)} />;
+  return <BaseNavigationMenu.Popup {...props} className={cn("rounded-ui-lg border-border bg-background origin-[var(--transform-origin)] min-w-56 shadow-ui-menu outline-none transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-[ending-style]:scale-[0.95] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.95] data-[starting-style]:opacity-0", className)} />;
 }
 
 function NavigationMenuViewport({ className, ...props }: ComponentProps<typeof BaseNavigationMenu.Viewport>) {

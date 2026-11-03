@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
-const meterIndicatorVariants = cva("h-full rounded-full transition-[width]", {
+const meterIndicatorVariants = cva("h-full rounded-full transition-[width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]", {
   variants: {
     variant: {
       primary: "bg-primary",

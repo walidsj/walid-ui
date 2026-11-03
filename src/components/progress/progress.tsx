@@ -6,7 +6,7 @@ export function Progress({ className, ...props }: ComponentProps<typeof BaseProg
   return (
     <BaseProgress.Root {...props} className={cn("bg-secondary relative h-2 w-full overflow-hidden rounded-full", className)}>
       <BaseProgress.Track className="size-full">
-        <BaseProgress.Indicator className="bg-primary h-full w-(--progress) transition-[width]" />
+        <BaseProgress.Indicator className="bg-primary h-full w-(--progress) transition-[width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]" />
       </BaseProgress.Track>
     </BaseProgress.Root>
   );

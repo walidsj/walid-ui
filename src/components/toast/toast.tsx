@@ -36,7 +36,7 @@ export function Toaster() {
             key={toast.id}
             toast={toast}
             swipeDirection={["down", "right"]}
-            className="rounded-ui-lg border-border bg-background text-foreground w-full border p-0 shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-[transform,opacity] data-ending-style:translate-y-2 data-ending-style:opacity-0 data-limited:hidden data-starting-style:translate-y-2 data-starting-style:opacity-0"
+            className="rounded-ui-lg bg-background text-foreground w-full p-0 shadow-ui-menu transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] data-ending-style:translate-y-2 data-ending-style:opacity-0 data-limited:hidden data-starting-style:translate-y-2 data-starting-style:opacity-0"
           >
             <ToastContent>
               <div className="flex min-w-0 flex-1 flex-col gap-1">

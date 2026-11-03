@@ -9,12 +9,12 @@ const AlertDialogTrigger = BaseAlertDialog.Trigger;
 function AlertDialogContent({ className, children, ...props }: ComponentProps<typeof BaseAlertDialog.Popup>) {
   return (
     <BaseAlertDialog.Portal>
-      <BaseAlertDialog.Backdrop className="fixed inset-0 z-40 bg-black/45 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
+      <BaseAlertDialog.Backdrop className="fixed inset-0 z-40 bg-black/45 transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseAlertDialog.Viewport className="fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4">
         <BaseAlertDialog.Popup
           {...props}
           className={cn(
-            "rounded-ui-lg border-border bg-background text-foreground w-full max-w-md border p-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)] outline-none transition-[transform,opacity] data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0",
+            "rounded-ui-lg bg-background text-foreground w-full max-w-md p-6 shadow-ui-modal outline-none transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] data-ending-style:scale-[0.95] data-ending-style:opacity-0 data-starting-style:scale-[0.95] data-starting-style:opacity-0",
             className,
           )}
         >

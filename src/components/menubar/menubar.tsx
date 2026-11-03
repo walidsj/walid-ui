@@ -10,11 +10,11 @@ function MenubarRoot({ className, ...props }: ComponentProps<typeof BaseMenubar>
 const MenubarMenu = Menu.Root;
 
 function MenubarTrigger({ className, ...props }: ComponentProps<typeof Menu.Trigger>) {
-  return <Menu.Trigger {...props} className={cn("rounded-ui-sm text-foreground data-[pressed]:bg-muted hover:bg-muted focus-visible:ring-ring h-8 px-3 text-sm outline-none focus-visible:ring-2", className)} />;
+  return <Menu.Trigger {...props} className={cn("rounded-ui-sm text-foreground data-[pressed]:bg-muted hover:bg-muted focus-visible:ring-ring h-8 px-3 text-sm outline-none transition-[color,background-color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2", className)} />;
 }
 
 function MenubarContent({ className, ...props }: ComponentProps<typeof Menu.Popup>) {
-  return <Menu.Portal><Menu.Positioner sideOffset={4} className="z-50 outline-none"><Menu.Popup {...props} className={cn("rounded-ui-lg border-border bg-background text-foreground min-w-40 border p-1 shadow-[0_8px_30px_rgb(0,0,0,0.12)] outline-none", className)} /></Menu.Positioner></Menu.Portal>;
+  return <Menu.Portal><Menu.Positioner sideOffset={4} className="z-50 outline-none"><Menu.Popup {...props} className={cn("rounded-ui-lg bg-background text-foreground origin-[var(--transform-origin)] min-w-40 p-1 shadow-ui-menu outline-none transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-[ending-style]:scale-[0.95] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.95] data-[starting-style]:opacity-0", className)} /></Menu.Positioner></Menu.Portal>;
 }
 
 function MenubarItem({ className, ...props }: ComponentProps<typeof Menu.Item>) {

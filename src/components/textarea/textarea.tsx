@@ -3,7 +3,7 @@ import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { cn } from "../../lib/cn";
 
 const textareaVariants = cva(
-  "rounded-ui-md border-border bg-background text-foreground placeholder:text-muted-foreground aria-invalid:border-danger focus-visible:border-ring focus-visible:ring-ring/40 flex w-full resize-y border py-2 transition-colors outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50",
+  "rounded-ui-md bg-background text-foreground placeholder:text-placeholder shadow-ui-border aria-invalid:shadow-[0_0_0_1px_var(--ui-danger)] flex w-full resize-y py-2 transition-[color,background-color,box-shadow] outline-none focus-visible:shadow-none focus-visible:outline-1 focus-visible:outline-link-foreground disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       size: {
@@ -12,7 +12,7 @@ const textareaVariants = cva(
         lg: "min-h-28 px-4 text-base",
       },
       invalid: {
-        true: "border-danger focus-visible:border-danger focus-visible:ring-danger/30",
+        true: "shadow-[0_0_0_1px_var(--ui-danger)] focus-visible:outline-danger",
         false: "",
       },
     },

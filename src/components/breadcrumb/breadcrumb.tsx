@@ -19,7 +19,7 @@ const BreadcrumbItem = forwardRef<HTMLLIElement, ComponentPropsWithoutRef<"li">>
 
 const BreadcrumbLink = forwardRef<HTMLAnchorElement, ComponentPropsWithoutRef<"a">>(
   function BreadcrumbLink({ className, ...props }, ref) {
-    return <a {...props} ref={ref} className={cn("hover:text-foreground transition-colors", className)} />;
+    return <a {...props} ref={ref} className={cn("hover:text-foreground transition-[color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]", className)} />;
   },
 );
 

@@ -8,7 +8,7 @@ const InputGroupRoot = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div"
         {...props}
         ref={ref}
         className={cn(
-          "rounded-ui-md border-border bg-background focus-within:border-ring focus-within:ring-ring/40 flex min-h-10 w-full items-center gap-2 border px-3 transition-colors focus-within:ring-2",
+          "rounded-ui-md bg-background shadow-ui-border flex min-h-10 w-full items-center gap-2 px-3 transition-[color,background-color,box-shadow] focus-within:shadow-none focus-within:outline-1 focus-within:outline-link-foreground",
           className,
         )}
       />

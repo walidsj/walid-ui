@@ -7,7 +7,7 @@ const PopoverTrigger = BasePopover.Trigger;
 const PopoverClose = BasePopover.Close;
 
 function PopoverContent({ className, children, ...props }: ComponentProps<typeof BasePopover.Popup>) {
-  return <BasePopover.Portal><BasePopover.Positioner sideOffset={6}><BasePopover.Popup {...props} className={cn("rounded-ui-lg border-border bg-background text-foreground w-72 border p-4 shadow-[0_8px_30px_rgb(0,0,0,0.12)] outline-none", className)}>{children}</BasePopover.Popup></BasePopover.Positioner></BasePopover.Portal>;
+  return <BasePopover.Portal><BasePopover.Positioner sideOffset={6}><BasePopover.Popup {...props} className={cn("rounded-ui-lg bg-background text-foreground origin-[var(--transform-origin)] w-72 p-4 shadow-ui-menu outline-none transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-[ending-style]:scale-[0.95] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.95] data-[starting-style]:opacity-0", className)}>{children}</BasePopover.Popup></BasePopover.Positioner></BasePopover.Portal>;
 }
 
 function PopoverTitle({ className, ...props }: ComponentProps<typeof BasePopover.Title>) {

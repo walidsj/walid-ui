@@ -11,11 +11,11 @@ function ToolbarGroup({ className, ...props }: ComponentProps<typeof BaseToolbar
 }
 
 function ToolbarButton({ className, ...props }: ComponentProps<typeof BaseToolbar.Button>) {
-  return <BaseToolbar.Button {...props} className={cn("rounded-ui-sm text-foreground data-[pressed]:bg-muted hover:bg-muted focus-visible:ring-ring inline-flex h-8 min-w-8 items-center justify-center px-2 text-sm outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50", className)} />;
+  return <BaseToolbar.Button {...props} className={cn("rounded-ui-sm text-foreground data-[pressed]:bg-muted hover:bg-muted focus-visible:ring-ring inline-flex h-8 min-w-8 items-center justify-center px-2 text-sm outline-none transition-[color,background-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50", className)} />;
 }
 
 function ToolbarLink({ className, ...props }: ComponentProps<typeof BaseToolbar.Link>) {
-  return <BaseToolbar.Link {...props} className={cn("rounded-ui-sm text-foreground hover:bg-muted focus-visible:ring-ring inline-flex h-8 items-center px-2 text-sm outline-none focus-visible:ring-2", className)} />;
+  return <BaseToolbar.Link {...props} className={cn("rounded-ui-sm text-foreground hover:bg-muted focus-visible:ring-ring inline-flex h-8 items-center px-2 text-sm outline-none transition-[color,background-color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2", className)} />;
 }
 
 function ToolbarInput({ className, ...props }: ComponentProps<typeof BaseToolbar.Input>) {

@@ -9,7 +9,7 @@ function CollapsibleTrigger({ className, ...props }: ComponentProps<typeof BaseC
 }
 
 function CollapsibleContent({ className, ...props }: ComponentProps<typeof BaseCollapsible.Panel>) {
-  return <BaseCollapsible.Panel {...props} className={cn("overflow-hidden", className)} />;
+  return <BaseCollapsible.Panel {...props} className={cn("h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]", className)} />;
 }
 
 export const Collapsible = Object.assign(CollapsibleRoot, {

@@ -15,7 +15,7 @@ function ComboboxInputGroup({ className, ...props }: ComponentProps<typeof BaseC
     <BaseCombobox.InputGroup
       {...props}
       className={cn(
-        "rounded-ui-md border-border bg-background focus-within:border-ring focus-within:ring-ring/40 relative flex h-10 w-full items-center border outline-none focus-within:ring-2",
+        "rounded-ui-md bg-background shadow-ui-border focus-within:shadow-none focus-within:outline-1 focus-within:outline-link-foreground relative flex h-10 w-full items-center outline-none",
         className,
       )}
     />
@@ -68,7 +68,7 @@ function ComboboxContent({ className, children, empty = "No results found.", lis
         <BaseCombobox.Popup
           {...props}
           className={cn(
-            "rounded-ui-lg border-border bg-background text-foreground max-h-72 min-w-[var(--anchor-width)] overflow-hidden border p-1 shadow-[0_8px_30px_rgb(0,0,0,0.12)] outline-none data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0",
+            "rounded-ui-lg bg-background text-foreground origin-[var(--transform-origin)] max-h-72 min-w-[var(--anchor-width)] overflow-hidden p-1 shadow-ui-menu outline-none transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-ending-style:scale-[0.95] data-ending-style:opacity-0 data-starting-style:scale-[0.95] data-starting-style:opacity-0",
             className,
           )}
         >

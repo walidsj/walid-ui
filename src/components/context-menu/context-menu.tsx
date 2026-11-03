@@ -10,7 +10,7 @@ function ContextMenuContent({ className, ...props }: ComponentProps<typeof BaseC
   return (
     <BaseContextMenu.Portal>
       <BaseContextMenu.Positioner className="z-50 outline-none">
-        <BaseContextMenu.Popup {...props} className={cn("rounded-ui-lg border-border bg-background text-foreground min-w-40 border p-1 shadow-[0_8px_30px_rgb(0,0,0,0.12)] outline-none", className)} />
+        <BaseContextMenu.Popup {...props} className={cn("rounded-ui-lg bg-background text-foreground origin-[var(--transform-origin)] min-w-40 p-1 shadow-ui-menu outline-none transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-[ending-style]:scale-[0.95] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.95] data-[starting-style]:opacity-0", className)} />
       </BaseContextMenu.Positioner>
     </BaseContextMenu.Portal>
   );

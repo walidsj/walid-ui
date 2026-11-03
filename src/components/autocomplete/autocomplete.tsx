@@ -6,7 +6,7 @@ import { cn } from "../../lib/cn";
 const AutocompleteRoot = BaseAutocomplete.Root;
 
 function AutocompleteInputGroup({ className, ...props }: ComponentProps<typeof BaseAutocomplete.InputGroup>) {
-  return <BaseAutocomplete.InputGroup {...props} className={cn("rounded-ui-md border-border bg-background focus-within:border-ring focus-within:ring-ring/40 relative flex h-10 w-full items-center border focus-within:ring-2", className)} />;
+  return <BaseAutocomplete.InputGroup {...props} className={cn("rounded-ui-md bg-background shadow-ui-border focus-within:shadow-none focus-within:outline-1 focus-within:outline-link-foreground relative flex h-10 w-full items-center", className)} />;
 }
 
 function AutocompleteInput({ className, ...props }: ComponentProps<typeof BaseAutocomplete.Input>) {
@@ -21,7 +21,7 @@ function AutocompleteContent({ className, children, ...props }: ComponentProps<t
   return (
     <BaseAutocomplete.Portal>
       <BaseAutocomplete.Positioner sideOffset={4} className="z-50 outline-none">
-        <BaseAutocomplete.Popup {...props} className={cn("rounded-ui-lg border-border bg-background text-foreground min-w-[var(--anchor-width)] overflow-hidden border p-1 shadow-[0_8px_30px_rgb(0,0,0,0.12)] outline-none", className)}>
+        <BaseAutocomplete.Popup {...props} className={cn("rounded-ui-lg bg-background text-foreground origin-[var(--transform-origin)] min-w-[var(--anchor-width)] overflow-hidden p-1 shadow-ui-menu outline-none transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-[ending-style]:scale-[0.95] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.95] data-[starting-style]:opacity-0", className)}>
           <BaseAutocomplete.Empty className="text-muted-foreground px-2 py-3 text-sm">No results found.</BaseAutocomplete.Empty>
           <BaseAutocomplete.List className="max-h-64 overflow-y-auto overscroll-contain outline-none data-empty:p-0">{children}</BaseAutocomplete.List>
         </BaseAutocomplete.Popup>

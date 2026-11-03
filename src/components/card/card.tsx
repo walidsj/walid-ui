@@ -9,7 +9,7 @@ const CardHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
 
 const CardTitle = forwardRef<HTMLHeadingElement, ComponentPropsWithoutRef<"h3">>(
   function CardTitle({ className, ...props }, ref) {
-    return <h3 {...props} ref={ref} className={cn("text-foreground text-lg leading-none font-semibold tracking-tight", className)} />;
+    return <h3 {...props} ref={ref} className={cn("text-foreground text-sm leading-5 font-medium tracking-[-0.01em]", className)} />;
   },
 );
 
@@ -36,7 +36,7 @@ export const Card = Object.assign(
     { className, ...props },
     ref,
   ) {
-    return <div {...props} ref={ref} className={cn("rounded-ui-lg border-border bg-card text-card-foreground flex flex-col border shadow-[0_1px_2px_rgb(0,0,0,0.03),0_4px_12px_-6px_rgb(0,0,0,0.06)]", className)} />;
+    return <div {...props} ref={ref} className={cn("rounded-ui-lg bg-card text-card-foreground shadow-ui-card flex flex-col", className)} />;
   }),
   {
     Header: CardHeader,

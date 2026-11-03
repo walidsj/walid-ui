@@ -27,7 +27,7 @@ const TableFooter = forwardRef<HTMLTableSectionElement, ComponentPropsWithoutRef
 
 const TableRow = forwardRef<HTMLTableRowElement, ComponentPropsWithoutRef<"tr">>(
   function TableRow({ className, ...props }, ref) {
-    return <tr {...props} ref={ref} className={cn("border-b-border hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors", className)} />;
+    return <tr {...props} ref={ref} className={cn("border-b-border hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-[background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]", className)} />;
   },
 );
 

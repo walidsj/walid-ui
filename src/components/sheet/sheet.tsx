@@ -4,7 +4,7 @@ import { type ComponentProps, type ComponentPropsWithoutRef, forwardRef } from "
 import { cn } from "../../lib/cn";
 
 const sheetVariants = cva(
-  "bg-background text-foreground border-border pointer-events-auto fixed z-50 flex flex-col gap-4 border p-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)] outline-none transition-transform",
+  "bg-background text-foreground border-border pointer-events-auto fixed z-50 flex flex-col gap-4 p-6 shadow-ui-modal outline-none transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
   {
     variants: {
       side: {
@@ -31,7 +31,7 @@ export interface SheetContentProps extends ComponentProps<typeof BaseDialog.Popu
 function SheetContent({ className, children, side = "right", ...props }: SheetContentProps) {
   return (
     <BaseDialog.Portal>
-      <BaseDialog.Backdrop className="fixed inset-0 z-40 bg-black/45 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
+      <BaseDialog.Backdrop className="fixed inset-0 z-40 bg-black/45 transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseDialog.Viewport className="pointer-events-none fixed inset-0 z-50">
         <BaseDialog.Popup {...props} className={cn(sheetVariants({ side }), className)}>
           {children}

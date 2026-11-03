@@ -4,7 +4,7 @@ import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { cn } from "../../lib/cn";
 
 const paginationLinkVariants = cva(
-  "rounded-ui-md focus-visible:ring-ring focus-visible:ring-offset-background inline-flex items-center justify-center gap-1 text-sm font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2",
+  "rounded-ui-md focus-visible:ring-ring focus-visible:ring-offset-background inline-flex items-center justify-center gap-1 text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.97]",
   {
     variants: {
       variant: {
