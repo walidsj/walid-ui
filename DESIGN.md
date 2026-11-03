@@ -17,19 +17,20 @@
 
 ## 2. Visual direction
 
-The initial visual direction is custom, modern, and neutral enough for
-business applications. A blue-violet primary hue is the initial example
-palette, not a permanent brand constraint. Final brand colors should be
-reviewed for contrast and consistency before a stable release.
+The visual direction follows the Geist design system: achromatic neutrals,
+high-contrast ink, hairline borders, and restrained blue focus accents.
 
--   Surfaces: neutral, with restrained contrast.
--   Primary action: saturated blue-violet.
--   Controls: medium density, clear borders, rounded corners.
--   Focus: visible ring with sufficient contrast.
+-   Surfaces: white or `#fafafa` canvas with hairline `#ebebeb` borders.
+-   Primary action: ink `#171717` with white text.
+-   Controls: medium density, 6px corner radius for inputs and buttons,
+    12px for floating surfaces.
+-   Links and focus: blue `#0070f3` in light mode, `#3291ff` in dark mode.
+-   Elevation: layered, translucent shadows instead of opaque drop
+    shadows.
 -   Motion: short transitions; honor reduced-motion preferences where
     animation is introduced.
--   Typography: system sans-serif stack with optional Inter when
-    supplied by the host application.
+-   Typography: Geist Sans with Geist Mono for code, falling back to the
+    system sans-serif stack.
 
 ## 3. Token layers
 

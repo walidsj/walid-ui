@@ -9,15 +9,15 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80",
+          "bg-primary text-primary-foreground shadow-[0_1px_2px_rgb(0,0,0,0.08)] hover:bg-primary/90 active:bg-primary/80",
         secondary:
-          "border-border bg-background text-foreground hover:bg-muted active:bg-muted/70 border",
+          "border-border bg-background text-foreground shadow-[0_1px_2px_rgb(0,0,0,0.04)] hover:bg-muted active:bg-muted/70 border",
         outline:
           "border-border text-foreground hover:bg-muted active:bg-muted/70 border bg-transparent",
         ghost:
           "text-foreground hover:bg-muted active:bg-muted/70 bg-transparent",
         danger:
-          "bg-danger text-danger-foreground hover:bg-danger/90 active:bg-danger/80",
+          "bg-danger text-danger-foreground shadow-[0_1px_2px_rgb(0,0,0,0.08)] hover:bg-danger/90 active:bg-danger/80",
       },
       size: {
         sm: "h-8 px-3",

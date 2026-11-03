@@ -11,7 +11,7 @@ function DialogContent({ className, children, ...props }: ComponentProps<typeof 
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className="fixed inset-0 bg-black/45 transition-opacity" />
       <BaseDialog.Viewport className="fixed inset-0 grid place-items-center overflow-y-auto p-4">
-        <BaseDialog.Popup {...props} className={cn("rounded-ui-lg border-border bg-background text-foreground w-full max-w-lg border p-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)] outline-none", className)}>
+        <BaseDialog.Popup {...props} className={cn("rounded-ui-lg border-border bg-background text-foreground w-full max-w-lg border p-6 shadow-[0_1px_1px_rgb(0,0,0,0.02),0_8px_16px_-8px_rgb(0,0,0,0.08),0_24px_48px_-12px_rgb(0,0,0,0.18)] outline-none", className)}>
           {children}
         </BaseDialog.Popup>
       </BaseDialog.Viewport>
