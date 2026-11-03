@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Accordion,
@@ -134,6 +134,22 @@ const sections = [
   { id: "status-indicator", name: "Status indicator" },
 ];
 
+const componentSections = sections.filter((item) => item.id !== "getting-started");
+const RouteContext = createContext("getting-started");
+
+function routeFromLocation() {
+  const match = window.location.pathname.match(/\/components\/([^/]+)\/?$/);
+  if (match) {
+    const id = decodeURIComponent(match[1] ?? "");
+    if (componentSections.some((item) => item.id === id)) return id;
+  }
+  return "getting-started";
+}
+
+function hrefFor(id: string) {
+  return id === "getting-started" ? "/" : `/components/${id}`;
+}
+
 function ComponentSection({ id, name, description, children, code }: {
   id: string;
   name: string;
@@ -141,7 +157,11 @@ function ComponentSection({ id, name, description, children, code }: {
   children: React.ReactNode;
   code: string;
 }) {
+  const route = useContext(RouteContext);
   const [copied, setCopied] = useState(false);
+
+  if (route !== id) return null;
+
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(code);
@@ -155,12 +175,41 @@ function ComponentSection({ id, name, description, children, code }: {
   return (
     <section className="component-section" id={id}>
       <div className="section-heading">
-        <div><h2>{name}</h2><p>{description}</p></div>
-        <a href={`#${id}`} aria-label={`Link ke ${name}`}>#</a>
+        <p className="eyebrow">Komponen</p>
+        <h2>{name}</h2>
+        <p className="section-description">{description}</p>
       </div>
       <div className="preview">{children}</div>
       <div className="code-wrap"><pre className="code"><code>{code}</code></pre><button className="copy-code" type="button" onClick={copyCode} aria-label={`Salin contoh ${name}`}>{copied ? "Tersalin" : "Salin"}</button></div>
     </section>
+  );
+}
+
+function PageNavigation({ route, onNavigate }: {
+  route: string;
+  onNavigate: (event: React.MouseEvent<HTMLAnchorElement>, id: string) => void;
+}) {
+  const index = componentSections.findIndex((item) => item.id === route);
+  const previous = index > 0 ? componentSections[index - 1] : undefined;
+  const next = index >= 0 && index < componentSections.length - 1 ? componentSections[index + 1] : undefined;
+
+  if (!previous && !next) return null;
+
+  return (
+    <nav className="page-nav" aria-label="Navigasi halaman komponen">
+      {previous ? (
+        <a className="page-nav-link" href={hrefFor(previous.id)} onClick={(event) => onNavigate(event, previous.id)}>
+          <span>← Sebelumnya</span>
+          <strong>{previous.name}</strong>
+        </a>
+      ) : <span />}
+      {next ? (
+        <a className="page-nav-link page-nav-next" href={hrefFor(next.id)} onClick={(event) => onNavigate(event, next.id)}>
+          <span>Berikutnya →</span>
+          <strong>{next.name}</strong>
+        </a>
+      ) : null}
+    </nav>
   );
 }
 
@@ -199,24 +248,37 @@ function ToastDemo() {
 }
 
 function Docs() {
-  const [active, setActive] = useState("getting-started");
+  const [route, setRoute] = useState(routeFromLocation);
   const [dark, setDark] = useState(() => {
     try { return localStorage.getItem("walidui-docs-theme") === "dark"; } catch { return false; }
   });
   const [query, setQuery] = useState("");
-  const filteredSections = useMemo(() => sections.filter((item) => item.name.toLowerCase().includes(query.toLowerCase())), [query]);
+  const filteredSections = useMemo(() => componentSections.filter((item) => item.name.toLowerCase().includes(query.toLowerCase())), [query]);
+  const activeSection = sections.find((item) => item.id === route);
 
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActive(visible.target.id);
-    }, { rootMargin: "-15% 0px -70% 0px", threshold: [0, 0.2, 0.5] });
-    for (const section of sections) {
-      const element = document.getElementById(section.id);
-      if (element) observer.observe(element);
-    }
-    return () => observer.disconnect();
+    const onPopState = () => setRoute(routeFromLocation());
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
   }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.title = route === "getting-started" ? "Walid UI — Component documentation" : `${activeSection?.name ?? "Komponen"} — walidui docs`;
+  }, [route, activeSection]);
+
+  function navigate(id: string) {
+    if (id === route) return;
+    window.history.pushState({}, "", hrefFor(id));
+    setRoute(id);
+    setQuery("");
+  }
+
+  function handleNavClick(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(id);
+  }
 
   function toggleTheme() {
     setDark((value) => {
@@ -230,23 +292,29 @@ function Docs() {
     <div className={`docs-shell${dark ? " dark" : ""}`}>
       <Toaster />
       <aside className="sidebar">
-        <a className="brand" href="#getting-started"><span className="brand-mark">w.</span><span>walid<span className="brand-light">ui</span><small>COMPONENT LIBRARY</small></span></a>
+        <a className="brand" href="/" onClick={(event) => handleNavClick(event, "getting-started")}><span className="brand-mark">w.</span><span>walid<span className="brand-light">ui</span><small>COMPONENT LIBRARY</small></span></a>
         <label className="search-wrap"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari komponen…" aria-label="Cari komponen" /><kbd>/</kbd></label>
-        <div className="nav-label">KOMPONEN <span>{sections.length - 1}</span></div>
         <nav aria-label="Navigasi dokumentasi">
-          {filteredSections.map((item) => <a key={item.id} className={active === item.id ? "nav-item active" : "nav-item"} href={`#${item.id}`} onClick={() => setActive(item.id)}>{item.name}</a>)}
+          <a className={route === "getting-started" ? "nav-item active" : "nav-item"} href="/" aria-current={route === "getting-started" ? "page" : undefined} onClick={(event) => handleNavClick(event, "getting-started")}>Mulai</a>
+          <div className="nav-label nav-label-spaced">KOMPONEN <span>{componentSections.length}</span></div>
+          {filteredSections.map((item) => <a key={item.id} className={route === item.id ? "nav-item active" : "nav-item"} href={hrefFor(item.id)} aria-current={route === item.id ? "page" : undefined} onClick={(event) => handleNavClick(event, item.id)}>{item.name}</a>)}
           {filteredSections.length === 0 && <p className="no-results">Tidak ada komponen yang cocok.</p>}
         </nav>
         <div className="sidebar-bottom"><span>Built with</span><strong>Base UI</strong><span className="version">v0.3.0</span></div>
       </aside>
 
       <main className="main-area">
-        <header className="topbar"><div className="crumb">walidui <span>/</span> Komponen <span>/</span> <b>{sections.find((item) => item.id === active)?.name ?? "Mulai"}</b></div><button className="theme-toggle" onClick={toggleTheme} aria-label={dark ? "Aktifkan tema terang" : "Aktifkan tema gelap"}>{dark ? "☼" : "◐"}<span>{dark ? "Terang" : "Gelap"}</span></button></header>
+        <header className="topbar">
+          <div className="crumb"><a href="/" onClick={(event) => handleNavClick(event, "getting-started")}>walidui</a> <span>/</span> {route === "getting-started" ? <b>Dokumentasi</b> : <><a href="/" onClick={(event) => handleNavClick(event, "getting-started")}>Komponen</a> <span>/</span> <b>{activeSection?.name}</b></>}</div>
+          <button className="theme-toggle" onClick={toggleTheme} aria-label={dark ? "Aktifkan tema terang" : "Aktifkan tema gelap"}>{dark ? "☼" : "◐"}<span>{dark ? "Terang" : "Gelap"}</span></button>
+        </header>
         <div className="content">
+          {route === "getting-started" && (
           <section className="intro" id="getting-started">
             <h1>Komponen untuk<br />membangun <em>lebih cepat.</em></h1>
             <p>Jelajahi pola UI yang konsisten, aksesibel, dan siap digunakan di aplikasi React.</p>
-            <div className="intro-meta"><span>{sections.length - 1} komponen</span><span>Base UI</span><span>Tailwind CSS 4</span></div>
+            <div className="intro-meta"><span>{componentSections.length} komponen</span><span>Base UI</span><span>Tailwind CSS 4</span></div>
+            <div className="intro-actions"><Button onClick={() => navigate("button")}>Jelajahi komponen</Button></div>
             <div className="guide">
               <div className="guide-head"><h2>Mulai</h2><p>Instal paket, impor stylesheet, lalu gunakan komponen dari package root.</p></div>
               <ol className="guide-steps">
@@ -275,8 +343,10 @@ function Docs() {
               <p className="guide-note">Ikon kontrol internal (chevron, checkmark, tombol tutup) memakai <InlineCode>@tabler/icons-react</InlineCode> sebagai runtime dependency — konsumen tidak perlu menginstalnya terpisah.</p>
             </div>
           </section>
+          )}
 
-          <div className="section-title"><h2>Komponen</h2><span>{sections.length - 1} tersedia</span></div>
+          {route !== "getting-started" && (
+            <RouteContext.Provider value={route}>
           <ComponentSection id="button" name="Button" description="Aksi yang jelas dengan pilihan ukuran dan tingkat penekanan." code={'<Button>Continue</Button>\n<Button variant="outline">Cancel</Button>\n<Button variant="danger">Delete</Button>'}>
             <div className="demo-row"><Button>Continue</Button><Button variant="secondary">Secondary</Button><Button variant="outline">Outline</Button><Button variant="ghost">Ghost</Button><Button variant="danger">Delete</Button></div>
             <Separator className="preview-divider" />
@@ -358,7 +428,7 @@ function Docs() {
             <ToggleGroup defaultValue={["grid"]} aria-label="View mode"><ToggleGroup.Item value="list">List</ToggleGroup.Item><ToggleGroup.Item value="grid">Grid</ToggleGroup.Item><ToggleGroup.Item value="board">Board</ToggleGroup.Item></ToggleGroup>
           </ComponentSection>
           <ComponentSection id="breadcrumb" name="Breadcrumb" description="Menunjukkan posisi halaman dalam hierarki navigasi." code={'<Breadcrumb>\n  <Breadcrumb.List>\n    <Breadcrumb.Item><Breadcrumb.Link href="#">Home</Breadcrumb.Link></Breadcrumb.Item>\n    <Breadcrumb.Separator />\n    <Breadcrumb.Item><Breadcrumb.Page>Settings</Breadcrumb.Page></Breadcrumb.Item>\n  </Breadcrumb.List>\n</Breadcrumb>'}>
-            <Breadcrumb><Breadcrumb.List><Breadcrumb.Item><Breadcrumb.Link href="#getting-started">Workspace</Breadcrumb.Link></Breadcrumb.Item><Breadcrumb.Separator /><Breadcrumb.Item><Breadcrumb.Link href="#card">Settings</Breadcrumb.Link></Breadcrumb.Item><Breadcrumb.Separator /><Breadcrumb.Item><Breadcrumb.Page>Members</Breadcrumb.Page></Breadcrumb.Item></Breadcrumb.List></Breadcrumb>
+            <Breadcrumb><Breadcrumb.List><Breadcrumb.Item><Breadcrumb.Link href="/">Workspace</Breadcrumb.Link></Breadcrumb.Item><Breadcrumb.Separator /><Breadcrumb.Item><Breadcrumb.Link href="/components/card">Settings</Breadcrumb.Link></Breadcrumb.Item><Breadcrumb.Separator /><Breadcrumb.Item><Breadcrumb.Page>Members</Breadcrumb.Page></Breadcrumb.Item></Breadcrumb.List></Breadcrumb>
           </ComponentSection>
           <ComponentSection id="field" name="Field" description="Field menghubungkan label, deskripsi, dan pesan validasi dengan kontrol form." code={'<Field name="email">\n  <Field.Label>Email</Field.Label>\n  <Input type="email" />\n  <Field.Description>Work email preferred.</Field.Description>\n  <Field.Error />\n</Field>'}>
             <Field name="email" className="field-doc"><Field.Label>Email address</Field.Label><Input type="email" placeholder="you@company.com" /><Field.Description>Use your work email address.</Field.Description><Field.Error /></Field>
@@ -415,7 +485,7 @@ function Docs() {
             <Menubar aria-label="Application menu"><Menubar.Menu><Menubar.Trigger>File</Menubar.Trigger><Menubar.Content><Menubar.Item>New project</Menubar.Item><Menubar.Item>Open…</Menubar.Item><Menubar.Separator /><Menubar.Item>Settings</Menubar.Item></Menubar.Content></Menubar.Menu><Menubar.Menu><Menubar.Trigger>Edit</Menubar.Trigger><Menubar.Content><Menubar.Item>Undo</Menubar.Item><Menubar.Item>Redo</Menubar.Item></Menubar.Content></Menubar.Menu><Menubar.Menu><Menubar.Trigger>View</Menubar.Trigger><Menubar.Content><Menubar.Item>Zoom in</Menubar.Item><Menubar.Item>Zoom out</Menubar.Item></Menubar.Content></Menubar.Menu></Menubar>
           </ComponentSection>
           <ComponentSection id="navigation-menu" name="Navigation menu" description="Navigasi situs dengan panel dropdown yang tetap ramah keyboard." code={'<NavigationMenu>\n  <NavigationMenu.List>\n    <NavigationMenu.Item>\n      <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>\n      <NavigationMenu.Content>\n        <NavigationMenu.Link href="#overview">Overview</NavigationMenu.Link>\n        <NavigationMenu.Link href="#integrations">Integrations</NavigationMenu.Link>\n      </NavigationMenu.Content>\n    </NavigationMenu.Item>\n  </NavigationMenu.List>\n</NavigationMenu>'}>
-            <NavigationMenu><NavigationMenu.List><NavigationMenu.Item><NavigationMenu.Trigger>Products</NavigationMenu.Trigger><NavigationMenu.Content><div className="navigation-links"><NavigationMenu.Link href="#getting-started"><strong>Overview</strong><span>Explore the component library.</span></NavigationMenu.Link><NavigationMenu.Link href="#components"><strong>Components</strong><span>Browse controls and patterns.</span></NavigationMenu.Link></div></NavigationMenu.Content></NavigationMenu.Item><NavigationMenu.Item><NavigationMenu.Trigger>Resources</NavigationMenu.Trigger><NavigationMenu.Content><div className="navigation-links"><NavigationMenu.Link href="#getting-started"><strong>Getting started</strong><span>Install and use walidui.</span></NavigationMenu.Link></div></NavigationMenu.Content></NavigationMenu.Item><NavigationMenu.Item><NavigationMenu.Link href="https://github.com/walidsj/walid-ui">GitHub</NavigationMenu.Link></NavigationMenu.Item></NavigationMenu.List><NavigationMenu.Portal><NavigationMenu.Positioner sideOffset={4} className="z-50"><NavigationMenu.Popup><NavigationMenu.Viewport /></NavigationMenu.Popup></NavigationMenu.Positioner></NavigationMenu.Portal></NavigationMenu>
+            <NavigationMenu><NavigationMenu.List><NavigationMenu.Item><NavigationMenu.Trigger>Products</NavigationMenu.Trigger><NavigationMenu.Content><div className="navigation-links"><NavigationMenu.Link href="/"><strong>Overview</strong><span>Explore the component library.</span></NavigationMenu.Link><NavigationMenu.Link href="/components/button"><strong>Components</strong><span>Browse controls and patterns.</span></NavigationMenu.Link></div></NavigationMenu.Content></NavigationMenu.Item><NavigationMenu.Item><NavigationMenu.Trigger>Resources</NavigationMenu.Trigger><NavigationMenu.Content><div className="navigation-links"><NavigationMenu.Link href="/"><strong>Getting started</strong><span>Install and use walidui.</span></NavigationMenu.Link></div></NavigationMenu.Content></NavigationMenu.Item><NavigationMenu.Item><NavigationMenu.Link href="https://github.com/walidsj/walid-ui">GitHub</NavigationMenu.Link></NavigationMenu.Item></NavigationMenu.List><NavigationMenu.Portal><NavigationMenu.Positioner sideOffset={4} className="z-50"><NavigationMenu.Popup><NavigationMenu.Viewport /></NavigationMenu.Popup></NavigationMenu.Positioner></NavigationMenu.Portal></NavigationMenu>
           </ComponentSection>
           <ComponentSection id="checkbox-group" name="Checkbox group" description="Kelola nilai beberapa checkbox yang berbagi state." code={'<CheckboxGroup defaultValue={["email"]} aria-label="Notification channels">\n  <label><Checkbox value="email" /> Email updates</label>\n  <label><Checkbox value="sms" /> SMS alerts</label>\n</CheckboxGroup>'}>
             <CheckboxGroup defaultValue={["email"]} aria-label="Notification channels" className="checkbox-group-demo"><label><Checkbox value="email" /> Email updates</label><label><Checkbox value="sms" /> SMS alerts</label><label><Checkbox value="weekly" /> Weekly summary</label></CheckboxGroup>
@@ -466,7 +536,7 @@ function Docs() {
             <div className="demo-row"><IconButton aria-label="Close dialog" variant="outline">×</IconButton><IconButton aria-label="More actions" variant="ghost">•••</IconButton><IconButton aria-label="Add item" size="sm">+</IconButton></div>
           </ComponentSection>
           <ComponentSection id="link" name="Link" description="Anchor berwarna tema dengan underline dan fokus keyboard yang terlihat." code={'<Link href="/docs">Read the documentation</Link>'}>
-            <p className="link-demo">Need more detail? <Link href="#getting-started">Read the getting started guide</Link>.</p>
+            <p className="link-demo">Need more detail? <Link href="/">Read the getting started guide</Link>.</p>
           </ComponentSection>
           <ComponentSection id="description-list" name="Description list" description="Menampilkan pasangan label dan nilai menggunakan elemen HTML semantik." code={'<DescriptionList>\n  <div><DescriptionList.Term>Name</DescriptionList.Term><DescriptionList.Details>Olivia Martin</DescriptionList.Details></div>\n  <div><DescriptionList.Term>Status</DescriptionList.Term><DescriptionList.Details>Active</DescriptionList.Details></div>\n</DescriptionList>'}>
             <DescriptionList aria-label="Account details" className="description-list-demo"><div><DescriptionList.Term>Name</DescriptionList.Term><DescriptionList.Details>Olivia Martin</DescriptionList.Details></div><div><DescriptionList.Term>Account status</DescriptionList.Term><DescriptionList.Details>Active</DescriptionList.Details></div><div><DescriptionList.Term>Member since</DescriptionList.Term><DescriptionList.Details>January 2024</DescriptionList.Details></div></DescriptionList>
@@ -474,6 +544,9 @@ function Docs() {
           <ComponentSection id="status-indicator" name="Status indicator" description="Menggabungkan dot berwarna dan label sehingga status tidak bergantung pada warna saja." code={'<StatusIndicator variant="success">Operational</StatusIndicator>'}>
             <div className="demo-row"><StatusIndicator variant="success">Operational</StatusIndicator><StatusIndicator variant="warning">Needs review</StatusIndicator><StatusIndicator variant="danger">Unavailable</StatusIndicator><StatusIndicator>Not configured</StatusIndicator></div>
           </ComponentSection>
+            </RouteContext.Provider>
+          )}
+          {route !== "getting-started" && <PageNavigation route={route} onNavigate={handleNavClick} />}
           <footer className="page-footer"><span>walidui</span><span>Built for thoughtful interfaces.</span><a href="https://github.com/walidsj/walid-ui">GitHub ↗</a></footer>
         </div>
       </main>
