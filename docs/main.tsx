@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter, Link as RouterLink, NavLink, matchPath, useLocation, useNavigate } from "react-router-dom";
 import {
   Accordion,
   Alert,
@@ -137,12 +138,10 @@ const sections = [
 const componentSections = sections.filter((item) => item.id !== "getting-started");
 const RouteContext = createContext("getting-started");
 
-function routeFromLocation() {
-  const match = window.location.pathname.match(/\/components\/([^/]+)\/?$/);
-  if (match) {
-    const id = decodeURIComponent(match[1] ?? "");
-    if (componentSections.some((item) => item.id === id)) return id;
-  }
+function routeFromPath(pathname: string) {
+  const match = matchPath("/components/:id", pathname);
+  const id = match?.params.id;
+  if (id && componentSections.some((item) => item.id === id)) return id;
   return "getting-started";
 }
 
@@ -185,10 +184,7 @@ function ComponentSection({ id, name, description, children, code }: {
   );
 }
 
-function PageNavigation({ route, onNavigate }: {
-  route: string;
-  onNavigate: (event: React.MouseEvent<HTMLAnchorElement>, id: string) => void;
-}) {
+function PageNavigation({ route }: { route: string }) {
   const index = componentSections.findIndex((item) => item.id === route);
   const previous = index > 0 ? componentSections[index - 1] : undefined;
   const next = index >= 0 && index < componentSections.length - 1 ? componentSections[index + 1] : undefined;
@@ -198,16 +194,16 @@ function PageNavigation({ route, onNavigate }: {
   return (
     <nav className="page-nav" aria-label="Navigasi halaman komponen">
       {previous ? (
-        <a className="page-nav-link" href={hrefFor(previous.id)} onClick={(event) => onNavigate(event, previous.id)}>
+        <RouterLink className="page-nav-link" to={hrefFor(previous.id)}>
           <span>← Sebelumnya</span>
           <strong>{previous.name}</strong>
-        </a>
+        </RouterLink>
       ) : <span />}
       {next ? (
-        <a className="page-nav-link page-nav-next" href={hrefFor(next.id)} onClick={(event) => onNavigate(event, next.id)}>
+        <RouterLink className="page-nav-link page-nav-next" to={hrefFor(next.id)}>
           <span>Berikutnya →</span>
           <strong>{next.name}</strong>
-        </a>
+        </RouterLink>
       ) : null}
     </nav>
   );
@@ -248,7 +244,9 @@ function ToastDemo() {
 }
 
 function Docs() {
-  const [route, setRoute] = useState(routeFromLocation);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const route = routeFromPath(location.pathname);
   const [dark, setDark] = useState(() => {
     try { return localStorage.getItem("walidui-docs-theme") === "dark"; } catch { return false; }
   });
@@ -257,28 +255,10 @@ function Docs() {
   const activeSection = sections.find((item) => item.id === route);
 
   useEffect(() => {
-    const onPopState = () => setRoute(routeFromLocation());
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, []);
-
-  useEffect(() => {
     window.scrollTo(0, 0);
+    setQuery("");
     document.title = route === "getting-started" ? "Walid UI — Component documentation" : `${activeSection?.name ?? "Komponen"} — walidui docs`;
   }, [route, activeSection]);
-
-  function navigate(id: string) {
-    if (id === route) return;
-    window.history.pushState({}, "", hrefFor(id));
-    setRoute(id);
-    setQuery("");
-  }
-
-  function handleNavClick(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    navigate(id);
-  }
 
   function toggleTheme() {
     setDark((value) => {
@@ -292,12 +272,12 @@ function Docs() {
     <div className={`docs-shell${dark ? " dark" : ""}`}>
       <Toaster />
       <aside className="sidebar">
-        <a className="brand" href="/" onClick={(event) => handleNavClick(event, "getting-started")}><span className="brand-mark">w.</span><span>walid<span className="brand-light">ui</span><small>COMPONENT LIBRARY</small></span></a>
+        <RouterLink className="brand" to="/"><span className="brand-mark">w.</span><span>walid<span className="brand-light">ui</span><small>COMPONENT LIBRARY</small></span></RouterLink>
         <label className="search-wrap"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari komponen…" aria-label="Cari komponen" /><kbd>/</kbd></label>
         <nav aria-label="Navigasi dokumentasi">
-          <a className={route === "getting-started" ? "nav-item active" : "nav-item"} href="/" aria-current={route === "getting-started" ? "page" : undefined} onClick={(event) => handleNavClick(event, "getting-started")}>Mulai</a>
+          <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} end to="/">Mulai</NavLink>
           <div className="nav-label nav-label-spaced">KOMPONEN <span>{componentSections.length}</span></div>
-          {filteredSections.map((item) => <a key={item.id} className={route === item.id ? "nav-item active" : "nav-item"} href={hrefFor(item.id)} aria-current={route === item.id ? "page" : undefined} onClick={(event) => handleNavClick(event, item.id)}>{item.name}</a>)}
+          {filteredSections.map((item) => <NavLink key={item.id} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={hrefFor(item.id)}>{item.name}</NavLink>)}
           {filteredSections.length === 0 && <p className="no-results">Tidak ada komponen yang cocok.</p>}
         </nav>
         <div className="sidebar-bottom"><span>Built with</span><strong>Base UI</strong><span className="version">v0.3.0</span></div>
@@ -305,7 +285,7 @@ function Docs() {
 
       <main className="main-area">
         <header className="topbar">
-          <div className="crumb"><a href="/" onClick={(event) => handleNavClick(event, "getting-started")}>walidui</a> <span>/</span> {route === "getting-started" ? <b>Dokumentasi</b> : <><a href="/" onClick={(event) => handleNavClick(event, "getting-started")}>Komponen</a> <span>/</span> <b>{activeSection?.name}</b></>}</div>
+          <div className="crumb"><RouterLink to="/">walidui</RouterLink> <span>/</span> {route === "getting-started" ? <b>Dokumentasi</b> : <><RouterLink to="/">Komponen</RouterLink> <span>/</span> <b>{activeSection?.name}</b></>}</div>
           <button className="theme-toggle" onClick={toggleTheme} aria-label={dark ? "Aktifkan tema terang" : "Aktifkan tema gelap"}>{dark ? "☼" : "◐"}<span>{dark ? "Terang" : "Gelap"}</span></button>
         </header>
         <div className="content">
@@ -314,7 +294,7 @@ function Docs() {
             <h1>Komponen untuk<br />membangun <em>lebih cepat.</em></h1>
             <p>Jelajahi pola UI yang konsisten, aksesibel, dan siap digunakan di aplikasi React.</p>
             <div className="intro-meta"><span>{componentSections.length} komponen</span><span>Base UI</span><span>Tailwind CSS 4</span></div>
-            <div className="intro-actions"><Button onClick={() => navigate("button")}>Jelajahi komponen</Button></div>
+            <div className="intro-actions"><Button onClick={() => navigate("/components/button")}>Jelajahi komponen</Button></div>
             <div className="guide">
               <div className="guide-head"><h2>Mulai</h2><p>Instal paket, impor stylesheet, lalu gunakan komponen dari package root.</p></div>
               <ol className="guide-steps">
@@ -546,7 +526,7 @@ function Docs() {
           </ComponentSection>
             </RouteContext.Provider>
           )}
-          {route !== "getting-started" && <PageNavigation route={route} onNavigate={handleNavClick} />}
+          {route !== "getting-started" && <PageNavigation route={route} />}
           <footer className="page-footer"><span>walidui</span><span>Built for thoughtful interfaces.</span><a href="https://github.com/walidsj/walid-ui">GitHub ↗</a></footer>
         </div>
       </main>
@@ -556,6 +536,8 @@ function Docs() {
 
 createRoot(document.getElementById("root")!).render(
   <ToastProvider>
-    <Docs />
+    <BrowserRouter>
+      <Docs />
+    </BrowserRouter>
   </ToastProvider>,
 );
