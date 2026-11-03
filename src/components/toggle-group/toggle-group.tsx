@@ -3,10 +3,12 @@ import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 
-export function ToggleGroup({ className, ...props }: ComponentProps<typeof BaseToggleGroup>) {
+function ToggleGroupRoot({ className, ...props }: ComponentProps<typeof BaseToggleGroup>) {
   return <BaseToggleGroup {...props} className={cn("bg-muted inline-flex w-fit items-center rounded-ui-md p-1", className)} />;
 }
 
-export function ToggleGroupItem({ className, ...props }: ComponentProps<typeof Toggle>) {
+function ToggleGroupItem({ className, ...props }: ComponentProps<typeof Toggle>) {
   return <Toggle {...props} className={cn("text-muted-foreground data-[pressed]:bg-background data-[pressed]:text-foreground data-[pressed]:shadow-sm focus-visible:ring-ring inline-flex h-8 min-w-8 items-center justify-center rounded-ui-sm px-2 text-sm outline-none transition-colors focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50", className)} />;
 }
+
+export const ToggleGroup = Object.assign(ToggleGroupRoot, { Item: ToggleGroupItem });

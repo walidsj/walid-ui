@@ -1,1 +1,1 @@
-export { DescriptionDetails, DescriptionList, DescriptionTerm } from "./description-list";
+export { DescriptionList } from "./description-list";

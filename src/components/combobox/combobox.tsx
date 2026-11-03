@@ -3,14 +3,14 @@ import { IconCheck, IconChevronDown, IconX } from "@tabler/icons-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
-export const Combobox = BaseCombobox.Root;
-export const ComboboxLabel = BaseCombobox.Label;
-export const ComboboxValue = BaseCombobox.Value;
-export const ComboboxGroup = BaseCombobox.Group;
-export const ComboboxItemIndicator = BaseCombobox.ItemIndicator;
-export const ComboboxSeparator = BaseCombobox.Separator;
+const ComboboxRoot = BaseCombobox.Root;
+const ComboboxLabel = BaseCombobox.Label;
+const ComboboxValue = BaseCombobox.Value;
+const ComboboxGroup = BaseCombobox.Group;
+const ComboboxItemIndicator = BaseCombobox.ItemIndicator;
+const ComboboxSeparator = BaseCombobox.Separator;
 
-export function ComboboxInputGroup({ className, ...props }: ComponentProps<typeof BaseCombobox.InputGroup>) {
+function ComboboxInputGroup({ className, ...props }: ComponentProps<typeof BaseCombobox.InputGroup>) {
   return (
     <BaseCombobox.InputGroup
       {...props}
@@ -22,7 +22,7 @@ export function ComboboxInputGroup({ className, ...props }: ComponentProps<typeo
   );
 }
 
-export function ComboboxInput({ className, ...props }: ComponentProps<typeof BaseCombobox.Input>) {
+function ComboboxInput({ className, ...props }: ComponentProps<typeof BaseCombobox.Input>) {
   return (
     <BaseCombobox.Input
       {...props}
@@ -31,7 +31,7 @@ export function ComboboxInput({ className, ...props }: ComponentProps<typeof Bas
   );
 }
 
-export function ComboboxClear({ className, ...props }: ComponentProps<typeof BaseCombobox.Clear>) {
+function ComboboxClear({ className, ...props }: ComponentProps<typeof BaseCombobox.Clear>) {
   return (
     <BaseCombobox.Clear
       {...props}
@@ -43,7 +43,7 @@ export function ComboboxClear({ className, ...props }: ComponentProps<typeof Bas
   );
 }
 
-export function ComboboxTrigger({ className, ...props }: ComponentProps<typeof BaseCombobox.Trigger>) {
+function ComboboxTrigger({ className, ...props }: ComponentProps<typeof BaseCombobox.Trigger>) {
   return (
     <BaseCombobox.Trigger
       {...props}
@@ -61,7 +61,7 @@ export interface ComboboxContentProps extends Omit<ComponentProps<typeof BaseCom
   listClassName?: string;
 }
 
-export function ComboboxContent({ className, children, empty = "No results found.", listClassName, ...props }: ComboboxContentProps) {
+function ComboboxContent({ className, children, empty = "No results found.", listClassName, ...props }: ComboboxContentProps) {
   return (
     <BaseCombobox.Portal>
       <BaseCombobox.Positioner sideOffset={4} className="outline-none">
@@ -82,11 +82,11 @@ export function ComboboxContent({ className, children, empty = "No results found
   );
 }
 
-export function ComboboxGroupLabel({ className, ...props }: ComponentProps<typeof BaseCombobox.GroupLabel>) {
+function ComboboxGroupLabel({ className, ...props }: ComponentProps<typeof BaseCombobox.GroupLabel>) {
   return <BaseCombobox.GroupLabel {...props} className={cn("text-muted-foreground px-2 py-1.5 text-xs font-medium", className)} />;
 }
 
-export function ComboboxItem({ className, children, ...props }: ComponentProps<typeof BaseCombobox.Item>) {
+function ComboboxItem({ className, children, ...props }: ComponentProps<typeof BaseCombobox.Item>) {
   return (
     <BaseCombobox.Item
       {...props}
@@ -100,3 +100,18 @@ export function ComboboxItem({ className, children, ...props }: ComponentProps<t
     </BaseCombobox.Item>
   );
 }
+
+export const Combobox = Object.assign(ComboboxRoot, {
+  Trigger: ComboboxTrigger,
+  Value: ComboboxValue,
+  Input: ComboboxInput,
+  InputGroup: ComboboxInputGroup,
+  Content: ComboboxContent,
+  Group: ComboboxGroup,
+  GroupLabel: ComboboxGroupLabel,
+  Item: ComboboxItem,
+  ItemIndicator: ComboboxItemIndicator,
+  Label: ComboboxLabel,
+  Separator: ComboboxSeparator,
+  Clear: ComboboxClear,
+});

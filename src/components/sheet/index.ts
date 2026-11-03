@@ -1,11 +1,2 @@
-export {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "./sheet";
+export { Sheet } from "./sheet";
 export type { SheetContentProps, SheetSide } from "./sheet";

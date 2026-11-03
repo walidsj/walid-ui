@@ -2,11 +2,11 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 
-export const Dialog = BaseDialog.Root;
-export const DialogTrigger = BaseDialog.Trigger;
-export const DialogClose = BaseDialog.Close;
+const DialogRoot = BaseDialog.Root;
+const DialogTrigger = BaseDialog.Trigger;
+const DialogClose = BaseDialog.Close;
 
-export function DialogContent({ className, children, ...props }: ComponentProps<typeof BaseDialog.Popup>) {
+function DialogContent({ className, children, ...props }: ComponentProps<typeof BaseDialog.Popup>) {
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className="fixed inset-0 bg-black/45 transition-opacity" />
@@ -19,10 +19,18 @@ export function DialogContent({ className, children, ...props }: ComponentProps<
   );
 }
 
-export function DialogTitle({ className, ...props }: ComponentProps<typeof BaseDialog.Title>) {
+function DialogTitle({ className, ...props }: ComponentProps<typeof BaseDialog.Title>) {
   return <BaseDialog.Title {...props} className={cn("text-foreground text-lg font-semibold tracking-tight", className)} />;
 }
 
-export function DialogDescription({ className, ...props }: ComponentProps<typeof BaseDialog.Description>) {
+function DialogDescription({ className, ...props }: ComponentProps<typeof BaseDialog.Description>) {
   return <BaseDialog.Description {...props} className={cn("text-muted-foreground mt-2 text-sm", className)} />;
 }
+
+export const Dialog = Object.assign(DialogRoot, {
+  Trigger: DialogTrigger,
+  Close: DialogClose,
+  Content: DialogContent,
+  Title: DialogTitle,
+  Description: DialogDescription,
+});

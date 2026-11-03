@@ -26,7 +26,7 @@ Requires React 19. The package is ESM-only.
 ## Usage
 
 Import the compiled stylesheet once, then use components from the package
-root. `InputGroup` and `InputGroupAddon` place optional prefix/suffix content
+root. `InputGroup` and `InputGroup.Addon` place optional prefix/suffix content
 beside an `Input`; unlabeled addons are decorative. `Container` centers content
 within a responsive maximum width:
 
@@ -64,8 +64,8 @@ import { Textarea } from "@walidsj/react-ui/components/textarea";
 ### Label, Badge, Card, and Separator
 
 The package also exports `Label`, `Badge`, `Separator`, and composable card
-parts: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`,
-and `CardFooter`. Badge variants are `default`, `secondary`, `outline`,
+parts: `Card`, `Card.Header`, `Card.Title`, `Card.Description`, `Card.Content`,
+and `Card.Footer`. Badge variants are `default`, `secondary`, `outline`,
 `accent`, `success`, `warning`, and `danger`. `Separator` uses Base UI's
 separator primitive and accepts `horizontal` or `vertical` orientation.
 
@@ -75,56 +75,56 @@ These components use Base UI for keyboard and focus behavior. Compose their
 parts as needed:
 
 ``` tsx
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@walidsj/react-ui";
+import { Tabs } from "@walidsj/react-ui";
 
 <Tabs defaultValue="account">
-  <TabsList>
-    <TabsTrigger value="account">Account</TabsTrigger>
-    <TabsTrigger value="security">Security</TabsTrigger>
-  </TabsList>
-  <TabsContent value="account">Account settings</TabsContent>
-  <TabsContent value="security">Security settings</TabsContent>
+  <Tabs.List>
+    <Tabs.Trigger value="account">Account</Tabs.Trigger>
+    <Tabs.Trigger value="security">Security</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Content value="account">Account settings</Tabs.Content>
+  <Tabs.Content value="security">Security settings</Tabs.Content>
 </Tabs>
 ```
 
-`DialogContent` should include a `DialogTitle` for an accessible name.
-`Tooltip` instances should be wrapped in `TooltipProvider`.
+`Dialog.Content` should include a `Dialog.Title` for an accessible name.
+`Tooltip` instances should be wrapped in `Tooltip.Provider`.
 
 ### More controls and layout components
 
 `Switch` and `Checkbox` are Base UI-backed controls. `Select` is composed
-from `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, and
-`SelectItem`. `Accordion` is composed from `AccordionItem`,
-`AccordionTrigger`, and `AccordionContent`. `Avatar` supports `AvatarImage`
-and should always include an `AvatarFallback`. `AvatarGroup` overlaps avatars
-and can include `AvatarGroupCount` to indicate additional members.
+from `Select`, `Select.Trigger`, `Select.Value`, `Select.Content`, and
+`Select.Item`. `Accordion` is composed from `Accordion.Item`,
+`Accordion.Trigger`, and `Accordion.Content`. `Avatar` supports `Avatar.Image`
+and should always include an `Avatar.Fallback`. `AvatarGroup` overlaps avatars
+and can include `AvatarGroup.Count` to indicate additional members.
 
 For data and feedback, the package exports composable semantic table parts
-(`Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`,
-`TableFooter`, and `TableCaption`), Base UI-backed `Progress`, `Skeleton`
+(`Table`, `Table.Header`, `Table.Body`, `Table.Row`, `Table.Head`, `Table.Cell`,
+`Table.Footer`, and `Table.Caption`), Base UI-backed `Progress`, `Skeleton`
 for loading placeholders, and `Alert` with `default`, `danger`, `success`,
 and `warning` variants.
 
 Additional navigation and choice components include `Popover`,
-`RadioGroup`/`RadioGroupItem`, `ToggleGroup`/`ToggleGroupItem`, and semantic
-breadcrumb parts (`Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`,
-`BreadcrumbLink`, `BreadcrumbPage`, and `BreadcrumbSeparator`).
+`RadioGroup`/`RadioGroup.Item`, `ToggleGroup`/`ToggleGroup.Item`, and semantic
+breadcrumb parts (`Breadcrumb`, `Breadcrumb.List`, `Breadcrumb.Item`,
+`Breadcrumb.Link`, `Breadcrumb.Page`, and `Breadcrumb.Separator`).
 
-Form composition also includes Base UI `Field` parts (`FieldLabel`,
-`FieldDescription`, and `FieldError`), `Slider`, `NumberField` with its group,
+Form composition also includes Base UI `Field` parts (`Field.Label`,
+`Field.Description`, and `Field.Error`), `Slider`, `NumberField` with its group,
 input and increment/decrement controls, and `Collapsible` with trigger and
 content parts.
 
 `Combobox` provides a searchable selection built on Base UI. Pass an `items`
-collection to the root, then compose `ComboboxInputGroup`, `ComboboxInput`,
-`ComboboxContent`, and `ComboboxItem`. `Meter` is a non-interactive value
+collection to the root, then compose `Combobox.InputGroup`, `Combobox.Input`,
+`Combobox.Content`, and `Combobox.Item`. `Meter` is a non-interactive value
 display with `primary`, `success`, `warning`, and `danger` variants. `Toolbar`
 provides keyboard-navigable action groups, while `ContextMenu` provides
-right-click actions. `OTPField` composes one `OTPFieldInput` per code slot and
+right-click actions. `OTPField` composes one `OTPField.Input` per code slot and
 supports Base UI's native paste and keyboard behavior.
 
 The OTP root requires `length` (the number of code slots); use
-`OTPFieldSeparator` only for visual grouping and do not count it as a slot.
+`OTPField.Separator` only for visual grouping and do not count it as a slot.
 
 `Autocomplete` suggests matching values while allowing free-form input. Its
 object values can provide `label` and `value`; otherwise configure
@@ -135,7 +135,7 @@ content panels. Both use Base UI keyboard and focus behavior.
 
 `CheckboxGroup` shares selected values across a set of native-style checkboxes.
 `PreviewCard` reveals link context on hover or keyboard focus. `Drawer` is a
-swipe-dismissible bottom panel; use `DrawerTitle` and `DrawerDescription` to
+swipe-dismissible bottom panel; use `Drawer.Title` and `Drawer.Description` to
 provide its accessible name and description.
 
 `Toggle` is a standalone two-state button. `Form` wraps Base UI's native form
@@ -146,7 +146,7 @@ several radio options share one value and keyboard navigation context.
 `AspectRatio` reserves a stable content frame (16:9 by default) for images,
 video, and other responsive media.
 `Kbd` styles the native `<kbd>` element for semantic keyboard shortcut labels.
-`Empty`, `EmptyTitle`, and `EmptyDescription` compose a clear no-content
+`Empty`, `Empty.Title`, and `Empty.Description` compose a clear no-content
 message; place an action such as a `Button` inside `Empty` when users can
 create or recover content.
 `InlineCode` styles short code fragments within prose; use a preformatted
@@ -159,22 +159,22 @@ supports horizontal (default) or vertical orientation.
 `focusable` for content such as a keyboard-revealed skip link.
 `Sidebar` provides composable navigation layout parts. The mobile overlay,
 collapse state, and route selection remain under application control; use
-`aria-current="page"` on the active `SidebarMenuButton` link.
+`aria-current="page"` on the active `Sidebar.MenuButton` link.
 `IconButton` reuses the standard button variants with square sizing and
 requires an `aria-label` for its icon-only content.
 `Link` styles a native anchor and preserves browser navigation behavior; use
 your router's link component when client-side routing is required.
-`DescriptionList`, `DescriptionTerm`, and `DescriptionDetails` provide
+`DescriptionList`, `DescriptionList.Term`, and `DescriptionList.Details` provide
 semantic label/value pairs for record details and summaries.
 `StatusIndicator` pairs a colored dot with a visible label using `default`,
 `success`, `warning`, or `danger` variants.
 
-Overlays include `AlertDialog` (with `AlertDialogHeader`, `AlertDialogFooter`,
-`AlertDialogCancel`, and `AlertDialogAction`) and `Sheet` with `right`, `left`,
+Overlays include `AlertDialog` (with `AlertDialog.Header`, `AlertDialog.Footer`,
+`AlertDialog.Cancel`, and `AlertDialog.Action`) and `Sheet` with `right`, `left`,
 `top`, and `bottom` sides. `ScrollArea` adds themed scrollbars around a native
-scroll container. `Pagination` is composed from `PaginationContent`,
-`PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, and
-`PaginationEllipsis`.
+scroll container. `Pagination` is composed from `Pagination.Content`,
+`Pagination.Item`, `Pagination.Link`, `Pagination.Previous`, `Pagination.Next`, and
+`Pagination.Ellipsis`.
 
 Notifications use Base UI toast primitives. Wrap the application in
 `ToastProvider`, render `Toaster` once, and call `useToastManager` from a
@@ -279,6 +279,21 @@ Internal control glyphs (select chevrons, item checkmarks, clear/close
 buttons, pagination arrows, numeric steppers, accordion chevrons) use
 `@tabler/icons-react`, which ships as a runtime dependency of this package.
 Consumers do not need to install it separately.
+
+## Migration
+
+Compound parts moved from flat exports (`CardTitle`) to object namespaces
+(`Card.Title`). Import only the namespace root, then use its properties:
+
+``` tsx
+// Before (removed)
+import { Card, CardTitle } from "@walidsj/react-ui";
+<Card><CardTitle>Account</CardTitle></Card>
+
+// After
+import { Card } from "@walidsj/react-ui";
+<Card><Card.Title>Account</Card.Title></Card>
+```
 
 ## Styling
 

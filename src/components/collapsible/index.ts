@@ -1,1 +1,1 @@
-export { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible";
+export { Collapsible } from "./collapsible";

@@ -5,16 +5,25 @@ import { cn } from "../../lib/cn";
 
 export const ToastProvider = BaseToast.Provider;
 export const useToastManager = BaseToast.useToastManager;
-export const Toast = BaseToast.Root;
-export const ToastClose = BaseToast.Close;
-export const ToastAction = BaseToast.Action;
-export const ToastTitle = BaseToast.Title;
-export const ToastDescription = BaseToast.Description;
-export const ToastViewport = BaseToast.Viewport;
+const ToastRoot = BaseToast.Root;
+const ToastClose = BaseToast.Close;
+const ToastAction = BaseToast.Action;
+const ToastTitle = BaseToast.Title;
+const ToastDescription = BaseToast.Description;
+const ToastViewport = BaseToast.Viewport;
 
-export function ToastContent({ className, ...props }: ComponentProps<typeof BaseToast.Content>) {
+function ToastContent({ className, ...props }: ComponentProps<typeof BaseToast.Content>) {
   return <BaseToast.Content {...props} className={cn("flex items-start gap-3 p-4", className)} />;
 }
+
+export const Toast = Object.assign(ToastRoot, {
+  Title: ToastTitle,
+  Description: ToastDescription,
+  Action: ToastAction,
+  Close: ToastClose,
+  Content: ToastContent,
+  Viewport: ToastViewport,
+});
 
 export function Toaster() {
   const { toasts } = BaseToast.useToastManager();

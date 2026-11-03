@@ -1,1 +1,1 @@
-export { PreviewCard, PreviewCardArrow, PreviewCardContent, PreviewCardTrigger } from "./preview-card";
+export { PreviewCard } from "./preview-card";

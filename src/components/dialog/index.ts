@@ -1,8 +1,1 @@
-export {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "./dialog";
+export { Dialog } from "./dialog";

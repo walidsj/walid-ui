@@ -1,200 +1,70 @@
 import { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Accordion,
+  Alert,
   AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
+  AspectRatio,
+  Autocomplete,
+  Avatar,
+  AvatarGroup,
   Badge,
   Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  Autocomplete,
-  AutocompleteContent,
-  AutocompleteInput,
-  AutocompleteInputGroup,
-  AutocompleteItem,
-  Combobox,
-  ComboboxContent,
-  ComboboxInput,
-  ComboboxInputGroup,
-  ComboboxItem,
-  Alert,
-  AlertDescription,
-  AlertTitle,
-  AspectRatio,
-  Avatar,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-  Checkbox,
-  CheckboxGroup,
-  Form,
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-  Container,
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
-  ContextMenuTrigger,
   Button,
   ButtonGroup,
   Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-  DescriptionDetails,
+  Checkbox,
+  CheckboxGroup,
+  Collapsible,
+  Combobox,
+  Container,
+  ContextMenu,
   DescriptionList,
-  DescriptionTerm,
-  Empty,
-  EmptyDescription,
-  EmptyTitle,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+  Dialog,
   Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-  Input,
-  InputGroup,
-  InputGroupAddon,
+  DropdownMenu,
+  Empty,
+  Field,
+  Fieldset,
+  Form,
   IconButton,
   InlineCode,
+  Input,
+  InputGroup,
   Kbd,
   Label,
   Link,
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  Fieldset,
-  FieldsetLegend,
   Menubar,
-  MenubarContent,
-  MenubarItem,
-  MenubarMenu,
-  MenubarSeparator,
-  MenubarTrigger,
-  NumberField,
-  NumberFieldDecrement,
-  NumberFieldGroup,
-  NumberFieldIncrement,
-  NumberFieldInput,
-  PreviewCard,
-  PreviewCardContent,
-  PreviewCardTrigger,
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuPortal,
-  NavigationMenuPositioner,
-  NavigationMenuPopup,
-  NavigationMenuTrigger,
-  NavigationMenuViewport,
   Meter,
+  NavigationMenu,
+  NumberField,
   OTPField,
-  OTPFieldInput,
-  OTPFieldSeparator,
   Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-  Progress,
-  Toolbar,
-  ToolbarButton,
-  ToolbarGroup,
-  ToolbarSeparator,
   Popover,
-  PopoverContent,
-  PopoverDescription,
-  PopoverTitle,
-  PopoverTrigger,
-  RadioGroup,
+  PreviewCard,
+  Progress,
   Radio,
-  RadioGroupItem,
+  RadioGroup,
   ScrollArea,
   Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-  Skeleton,
-  StatusIndicator,
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  Spinner,
-  Slider,
   Separator,
+  Sheet,
+  Sidebar,
+  Skeleton,
+  Slider,
+  Spinner,
+  StatusIndicator,
   Switch,
-  Textarea,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
   Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-  Toaster,
+  Tabs,
+  Textarea,
   ToastProvider,
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-  VisuallyHidden,
-  ToggleGroup,
-  ToggleGroupItem,
+  Toaster,
   Toggle,
+  ToggleGroup,
+  Toolbar,
+  Tooltip,
+  VisuallyHidden,
   useToastManager,
 } from "../src";
 import "./styles.css";
@@ -367,7 +237,7 @@ function Docs() {
           {filteredSections.map((item) => <a key={item.id} className={active === item.id ? "nav-item active" : "nav-item"} href={`#${item.id}`} onClick={() => setActive(item.id)}>{item.name}</a>)}
           {filteredSections.length === 0 && <p className="no-results">Tidak ada komponen yang cocok.</p>}
         </nav>
-        <div className="sidebar-bottom"><span>Built with</span><strong>Base UI</strong><span className="version">v0.2.0</span></div>
+        <div className="sidebar-bottom"><span>Built with</span><strong>Base UI</strong><span className="version">v0.3.0</span></div>
       </aside>
 
       <main className="main-area">
@@ -416,8 +286,8 @@ function Docs() {
           <ComponentSection id="input" name="Input" description="Kontrol teks dengan state default, disabled, dan invalid." code={'<Label htmlFor="email">Email address</Label>\n<Input id="email" type="email" placeholder="you@example.com" />'}>
             <div className="form-demo"><div className="field-demo"><Label htmlFor="demo-email">Email address</Label><Input id="demo-email" type="email" placeholder="you@example.com" /></div><div className="field-demo"><Label htmlFor="demo-disabled">Disabled</Label><Input id="demo-disabled" disabled placeholder="Not editable" /></div><div className="field-demo"><Label htmlFor="demo-invalid">Invalid state</Label><Input id="demo-invalid" invalid placeholder="Check this value" /></div></div>
           </ComponentSection>
-          <ComponentSection id="input-group" name="Input group" description="Menggabungkan input dengan prefix atau suffix teks yang opsional." code={'<InputGroup>\n  <InputGroupAddon>https://</InputGroupAddon>\n  <Input aria-label="Website address" placeholder="example.com" />\n  <InputGroupAddon>.com</InputGroupAddon>\n</InputGroup>'}>
-            <div className="input-group-demo"><InputGroup><InputGroupAddon>https://</InputGroupAddon><Input aria-label="Website address" placeholder="example.com" /><InputGroupAddon>.com</InputGroupAddon></InputGroup></div>
+          <ComponentSection id="input-group" name="Input group" description="Menggabungkan input dengan prefix atau suffix teks yang opsional." code={'<InputGroup>\n  <InputGroup.Addon>https://</InputGroup.Addon>\n  <Input aria-label="Website address" placeholder="example.com" />\n  <InputGroup.Addon>.com</InputGroup.Addon>\n</InputGroup>'}>
+            <div className="input-group-demo"><InputGroup><InputGroup.Addon>https://</InputGroup.Addon><Input aria-label="Website address" placeholder="example.com" /><InputGroup.Addon>.com</InputGroup.Addon></InputGroup></div>
           </ComponentSection>
 
           <ComponentSection id="textarea" name="Textarea" description="Ruang untuk jawaban panjang dengan tinggi yang bisa disesuaikan." code={'<Textarea placeholder="Write your notes..." />'}>
@@ -432,24 +302,24 @@ function Docs() {
             <div className="demo-row"><Badge>New</Badge><Badge variant="secondary">Draft</Badge><Badge variant="outline">Archived</Badge><Badge variant="accent">Featured</Badge><Badge variant="success">Active</Badge><Badge variant="warning">Pending</Badge><Badge variant="danger">Overdue</Badge></div>
           </ComponentSection>
 
-          <ComponentSection id="card" name="Card" description="Surface fleksibel untuk mengelompokkan konten terkait." code={'<Card>\n  <CardHeader>\n    <CardTitle>Workspace</CardTitle>\n    <CardDescription>Manage your team.</CardDescription>\n  </CardHeader>\n  <CardContent>12 members</CardContent>\n</Card>'}>
-            <Card className="demo-card"><CardHeader><CardTitle>Workspace</CardTitle><CardDescription>Manage your team and billing.</CardDescription></CardHeader><CardContent><div className="member-line"><span className="avatar-stack"><i>AW</i><i>MK</i><i>JL</i></span><span>12 members</span></div></CardContent><CardFooter><Button variant="outline" size="sm">Manage workspace</Button></CardFooter></Card>
+          <ComponentSection id="card" name="Card" description="Surface fleksibel untuk mengelompokkan konten terkait." code={'<Card>\n  <Card.Header>\n    <Card.Title>Workspace</Card.Title>\n    <Card.Description>Manage your team.</Card.Description>\n  </Card.Header>\n  <Card.Content>12 members</Card.Content>\n</Card>'}>
+            <Card className="demo-card"><Card.Header><Card.Title>Workspace</Card.Title><Card.Description>Manage your team and billing.</Card.Description></Card.Header><Card.Content><div className="member-line"><span className="avatar-stack"><i>AW</i><i>MK</i><i>JL</i></span><span>12 members</span></div></Card.Content><Card.Footer><Button variant="outline" size="sm">Manage workspace</Button></Card.Footer></Card>
           </ComponentSection>
 
           <ComponentSection id="separator" name="Separator" description="Garis pemisah horizontal atau vertikal untuk menyusun konten." code={'<div>General settings</div>\n<Separator />\n<div>Team members</div>'}>
             <div className="separator-demo"><span>General settings</span><Separator /><span>Team members</span><Separator orientation="vertical" className="vertical-separator" /><span>Billing</span></div>
           </ComponentSection>
-          <ComponentSection id="tabs" name="Tabs" description="Pindah di antara panel yang saling berkaitan." code={'<Tabs defaultValue="account">\n  <TabsList>\n    <TabsTrigger value="account">Account</TabsTrigger>\n    <TabsTrigger value="security">Security</TabsTrigger>\n  </TabsList>\n  <TabsContent value="account">Account settings</TabsContent>\n</Tabs>'}>
-            <Tabs defaultValue="account"><TabsList><TabsTrigger value="account">Account</TabsTrigger><TabsTrigger value="security">Security</TabsTrigger><TabsTrigger value="billing">Billing</TabsTrigger></TabsList><TabsContent value="account">Update your personal profile and preferences.</TabsContent><TabsContent value="security">Manage password and sign-in options.</TabsContent><TabsContent value="billing">View plans, invoices, and payment methods.</TabsContent></Tabs>
+          <ComponentSection id="tabs" name="Tabs" description="Pindah di antara panel yang saling berkaitan." code={'<Tabs defaultValue="account">\n  <Tabs.List>\n    <Tabs.Trigger value="account">Account</Tabs.Trigger>\n    <Tabs.Trigger value="security">Security</Tabs.Trigger>\n  </Tabs.List>\n  <Tabs.Content value="account">Account settings</Tabs.Content>\n</Tabs>'}>
+            <Tabs defaultValue="account"><Tabs.List><Tabs.Trigger value="account">Account</Tabs.Trigger><Tabs.Trigger value="security">Security</Tabs.Trigger><Tabs.Trigger value="billing">Billing</Tabs.Trigger></Tabs.List><Tabs.Content value="account">Update your personal profile and preferences.</Tabs.Content><Tabs.Content value="security">Manage password and sign-in options.</Tabs.Content><Tabs.Content value="billing">View plans, invoices, and payment methods.</Tabs.Content></Tabs>
           </ComponentSection>
-          <ComponentSection id="dialog" name="Dialog" description="Dialog modal dengan focus management dan keyboard behavior dari Base UI." code={'<Dialog>\n  <DialogTrigger>Open dialog</DialogTrigger>\n  <DialogContent>\n    <DialogTitle>Confirm changes</DialogTitle>\n    <DialogDescription>Your changes will be saved.</DialogDescription>\n  </DialogContent>\n</Dialog>'}>
-            <Dialog><DialogTrigger className="rounded-ui-md bg-primary text-primary-foreground h-10 px-4 text-sm font-medium">Open dialog</DialogTrigger><DialogContent><DialogTitle>Confirm changes</DialogTitle><DialogDescription>Your updates will be applied to this workspace.</DialogDescription><div className="dialog-actions"><Button variant="outline">Cancel</Button><Button>Save changes</Button></div></DialogContent></Dialog>
+          <ComponentSection id="dialog" name="Dialog" description="Dialog modal dengan focus management dan keyboard behavior dari Base UI." code={'<Dialog>\n  <Dialog.Trigger>Open dialog</Dialog.Trigger>\n  <Dialog.Content>\n    <Dialog.Title>Confirm changes</Dialog.Title>\n    <Dialog.Description>Your changes will be saved.</Dialog.Description>\n  </Dialog.Content>\n</Dialog>'}>
+            <Dialog><Dialog.Trigger className="rounded-ui-md bg-primary text-primary-foreground h-10 px-4 text-sm font-medium">Open dialog</Dialog.Trigger><Dialog.Content><Dialog.Title>Confirm changes</Dialog.Title><Dialog.Description>Your updates will be applied to this workspace.</Dialog.Description><div className="dialog-actions"><Button variant="outline">Cancel</Button><Button>Save changes</Button></div></Dialog.Content></Dialog>
           </ComponentSection>
-          <ComponentSection id="dropdown-menu" name="Dropdown menu" description="Menu tindakan yang dapat dibuka dengan mouse atau keyboard." code={'<DropdownMenu>\n  <DropdownMenuTrigger>Options</DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem>Edit profile</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>'}>
-            <DropdownMenu><DropdownMenuTrigger className="rounded-ui-md border-border bg-background text-foreground h-9 border px-3 text-sm">Options⌄</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>Edit profile</DropdownMenuItem><DropdownMenuItem>Manage team</DropdownMenuItem><DropdownMenuItem>Billing</DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem>Sign out</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
+          <ComponentSection id="dropdown-menu" name="Dropdown menu" description="Menu tindakan yang dapat dibuka dengan mouse atau keyboard." code={'<DropdownMenu>\n  <DropdownMenu.Trigger>Options</DropdownMenu.Trigger>\n  <DropdownMenu.Content>\n    <DropdownMenu.Item>Edit profile</DropdownMenu.Item>\n  </DropdownMenu.Content>\n</DropdownMenu>'}>
+            <DropdownMenu><DropdownMenu.Trigger className="rounded-ui-md border-border bg-background text-foreground h-9 border px-3 text-sm">Options⌄</DropdownMenu.Trigger><DropdownMenu.Content><DropdownMenu.Item>Edit profile</DropdownMenu.Item><DropdownMenu.Item>Manage team</DropdownMenu.Item><DropdownMenu.Item>Billing</DropdownMenu.Item><DropdownMenu.Separator /><DropdownMenu.Item>Sign out</DropdownMenu.Item></DropdownMenu.Content></DropdownMenu>
           </ComponentSection>
-          <ComponentSection id="tooltip" name="Tooltip" description="Konteks ringkas yang muncul saat hover atau fokus." code={'<TooltipProvider>\n  <Tooltip>\n    <TooltipTrigger>Hover me</TooltipTrigger>\n    <TooltipContent>Helpful context</TooltipContent>\n  </Tooltip>\n</TooltipProvider>'}>
-            <TooltipProvider><Tooltip><TooltipTrigger className="rounded-ui-md border-border bg-background text-foreground h-9 border px-3 text-sm">Hover or focus me</TooltipTrigger><TooltipContent>Helpful context for this action</TooltipContent></Tooltip></TooltipProvider>
+          <ComponentSection id="tooltip" name="Tooltip" description="Konteks ringkas yang muncul saat hover atau fokus." code={'<Tooltip.Provider>\n  <Tooltip>\n    <Tooltip.Trigger>Hover me</Tooltip.Trigger>\n    <Tooltip.Content>Helpful context</Tooltip.Content>\n  </Tooltip>\n</Tooltip.Provider>'}>
+            <Tooltip.Provider><Tooltip><Tooltip.Trigger className="rounded-ui-md border-border bg-background text-foreground h-9 border px-3 text-sm">Hover or focus me</Tooltip.Trigger><Tooltip.Content>Helpful context for this action</Tooltip.Content></Tooltip></Tooltip.Provider>
           </ComponentSection>
           <ComponentSection id="checkbox" name="Checkbox" description="Pilihan yang bisa diaktifkan atau dinonaktifkan, dengan aksesibilitas Base UI." code={'<Checkbox aria-label="Accept terms" defaultChecked />'}>
             <div className="control-row"><Checkbox aria-label="Accept terms" defaultChecked /><Label>Accept terms and conditions</Label><Checkbox aria-label="Subscribe to updates" /><Label>Subscribe to updates</Label></div>
@@ -457,17 +327,17 @@ function Docs() {
           <ComponentSection id="switch" name="Switch" description="Kontrol untuk mengubah pengaturan yang langsung berlaku." code={'<Switch aria-label="Enable notifications" defaultChecked />'}>
             <div className="control-row"><Switch aria-label="Enable notifications" defaultChecked /><Label>Enable email notifications</Label><Switch aria-label="Enable weekly report" /><Label>Weekly report</Label></div>
           </ComponentSection>
-          <ComponentSection id="select" name="Select" description="Pilihan dari daftar dengan navigasi keyboard." code={'<Select defaultValue="weekly">\n  <SelectTrigger><SelectValue /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value="daily">Daily</SelectItem>\n    <SelectItem value="weekly">Weekly</SelectItem>\n  </SelectContent>\n</Select>'}>
-            <div className="select-demo"><Label>Report frequency</Label><Select defaultValue="weekly"><SelectTrigger><SelectValue placeholder="Choose frequency" /></SelectTrigger><SelectContent><SelectItem value="daily">Daily</SelectItem><SelectItem value="weekly">Weekly</SelectItem><SelectItem value="monthly">Monthly</SelectItem></SelectContent></Select></div>
+          <ComponentSection id="select" name="Select" description="Pilihan dari daftar dengan navigasi keyboard." code={'<Select defaultValue="weekly">\n  <Select.Trigger><Select.Value /></Select.Trigger>\n  <Select.Content>\n    <Select.Item value="daily">Daily</Select.Item>\n    <Select.Item value="weekly">Weekly</Select.Item>\n  </Select.Content>\n</Select>'}>
+            <div className="select-demo"><Label>Report frequency</Label><Select defaultValue="weekly"><Select.Trigger><Select.Value placeholder="Choose frequency" /></Select.Trigger><Select.Content><Select.Item value="daily">Daily</Select.Item><Select.Item value="weekly">Weekly</Select.Item><Select.Item value="monthly">Monthly</Select.Item></Select.Content></Select></div>
           </ComponentSection>
-          <ComponentSection id="accordion" name="Accordion" description="Tampilkan detail tambahan tanpa memenuhi ruang halaman." code={'<Accordion>\n  <AccordionItem value="details">\n    <AccordionTrigger>Account details</AccordionTrigger>\n    <AccordionContent>Manage account settings.</AccordionContent>\n  </AccordionItem>\n</Accordion>'}>
-            <Accordion className="accordion-demo"><AccordionItem value="profile"><AccordionTrigger>Profile information</AccordionTrigger><AccordionContent>Manage your name, email address, and profile preferences.</AccordionContent></AccordionItem><AccordionItem value="billing"><AccordionTrigger>Billing and plans</AccordionTrigger><AccordionContent>Review your current plan, payment method, and invoices.</AccordionContent></AccordionItem></Accordion>
+          <ComponentSection id="accordion" name="Accordion" description="Tampilkan detail tambahan tanpa memenuhi ruang halaman." code={'<Accordion>\n  <Accordion.Item value="details">\n    <Accordion.Trigger>Account details</Accordion.Trigger>\n    <Accordion.Content>Manage account settings.</Accordion.Content>\n  </Accordion.Item>\n</Accordion>'}>
+            <Accordion className="accordion-demo"><Accordion.Item value="profile"><Accordion.Trigger>Profile information</Accordion.Trigger><Accordion.Content>Manage your name, email address, and profile preferences.</Accordion.Content></Accordion.Item><Accordion.Item value="billing"><Accordion.Trigger>Billing and plans</Accordion.Trigger><Accordion.Content>Review your current plan, payment method, and invoices.</Accordion.Content></Accordion.Item></Accordion>
           </ComponentSection>
-          <ComponentSection id="avatar" name="Avatar" description="Identitas visual dengan fallback saat gambar tidak tersedia." code={'<Avatar className="size-10 rounded-full">\n  <AvatarFallback>AW</AvatarFallback>\n</Avatar>'}>
-            <div className="avatar-demo"><AvatarGroup aria-label="Project contributors"><Avatar className="size-10 rounded-full"><AvatarFallback>AW</AvatarFallback></Avatar><Avatar className="size-10 rounded-full"><AvatarFallback>MK</AvatarFallback></Avatar><Avatar className="size-10 rounded-full"><AvatarFallback>JL</AvatarFallback></Avatar><AvatarGroupCount aria-label="2 more contributors">+2</AvatarGroupCount></AvatarGroup></div>
+          <ComponentSection id="avatar" name="Avatar" description="Identitas visual dengan fallback saat gambar tidak tersedia." code={'<Avatar className="size-10 rounded-full">\n  <Avatar.Fallback>AW</Avatar.Fallback>\n</Avatar>'}>
+            <div className="avatar-demo"><AvatarGroup aria-label="Project contributors"><Avatar className="size-10 rounded-full"><Avatar.Fallback>AW</Avatar.Fallback></Avatar><Avatar className="size-10 rounded-full"><Avatar.Fallback>MK</Avatar.Fallback></Avatar><Avatar className="size-10 rounded-full"><Avatar.Fallback>JL</Avatar.Fallback></Avatar><AvatarGroup.Count aria-label="2 more contributors">+2</AvatarGroup.Count></AvatarGroup></div>
           </ComponentSection>
-          <ComponentSection id="table" name="Table" description="Tabel semantik dengan scroll horizontal untuk data yang lebar." code={'<Table>\n  <TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader>\n  <TableBody><TableRow><TableCell>Olivia Martin</TableCell></TableRow></TableBody>\n</Table>'}>
-            <Table><TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Amount</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Olivia Martin</TableCell><TableCell><Badge variant="success">Paid</Badge></TableCell><TableCell className="text-right">$1,250.00</TableCell></TableRow><TableRow><TableCell>Jackson Lee</TableCell><TableCell><Badge variant="warning">Pending</Badge></TableCell><TableCell className="text-right">$830.00</TableCell></TableRow><TableRow><TableCell>Isabella Nguyen</TableCell><TableCell><Badge variant="success">Paid</Badge></TableCell><TableCell className="text-right">$2,410.00</TableCell></TableRow></TableBody></Table>
+          <ComponentSection id="table" name="Table" description="Tabel semantik dengan scroll horizontal untuk data yang lebar." code={'<Table>\n  <Table.Header><Table.Row><Table.Head>Name</Table.Head></Table.Row></Table.Header>\n  <Table.Body><Table.Row><Table.Cell>Olivia Martin</Table.Cell></Table.Row></Table.Body>\n</Table>'}>
+            <Table><Table.Header><Table.Row><Table.Head>Name</Table.Head><Table.Head>Status</Table.Head><Table.Head className="text-right">Amount</Table.Head></Table.Row></Table.Header><Table.Body><Table.Row><Table.Cell>Olivia Martin</Table.Cell><Table.Cell><Badge variant="success">Paid</Badge></Table.Cell><Table.Cell className="text-right">$1,250.00</Table.Cell></Table.Row><Table.Row><Table.Cell>Jackson Lee</Table.Cell><Table.Cell><Badge variant="warning">Pending</Badge></Table.Cell><Table.Cell className="text-right">$830.00</Table.Cell></Table.Row><Table.Row><Table.Cell>Isabella Nguyen</Table.Cell><Table.Cell><Badge variant="success">Paid</Badge></Table.Cell><Table.Cell className="text-right">$2,410.00</Table.Cell></Table.Row></Table.Body></Table>
           </ComponentSection>
           <ComponentSection id="progress" name="Progress" description="Representasi visual untuk progres suatu tugas atau proses." code={'<Progress value={64} aria-label="Upload progress" />'}>
             <div className="progress-demo"><div className="progress-label"><span>Storage used</span><span>64%</span></div><Progress value={64} aria-label="Storage used" /></div>
@@ -475,38 +345,38 @@ function Docs() {
           <ComponentSection id="skeleton" name="Skeleton" description="Placeholder konten saat data sedang dimuat." code={'<Skeleton className="h-4 w-40" />'}>
             <div className="skeleton-demo"><Skeleton className="size-10 rounded-full" /><div className="skeleton-lines"><Skeleton className="h-3 w-40" /><Skeleton className="h-3 w-28" /></div></div>
           </ComponentSection>
-          <ComponentSection id="alert" name="Alert" description="Pesan status dengan tingkat urgensi yang jelas." code={'<Alert variant="success">\n  <AlertTitle>Changes saved</AlertTitle>\n  <AlertDescription>Your settings are up to date.</AlertDescription>\n</Alert>'}>
-            <div className="alert-demo"><Alert variant="success"><AlertTitle>Changes saved</AlertTitle><AlertDescription>Your settings are up to date.</AlertDescription></Alert><Alert variant="warning"><AlertTitle>Storage almost full</AlertTitle><AlertDescription>You have used 90% of your available storage.</AlertDescription></Alert></div>
+          <ComponentSection id="alert" name="Alert" description="Pesan status dengan tingkat urgensi yang jelas." code={'<Alert variant="success">\n  <Alert.Title>Changes saved</Alert.Title>\n  <Alert.Description>Your settings are up to date.</Alert.Description>\n</Alert>'}>
+            <div className="alert-demo"><Alert variant="success"><Alert.Title>Changes saved</Alert.Title><Alert.Description>Your settings are up to date.</Alert.Description></Alert><Alert variant="warning"><Alert.Title>Storage almost full</Alert.Title><Alert.Description>You have used 90% of your available storage.</Alert.Description></Alert></div>
           </ComponentSection>
-          <ComponentSection id="popover" name="Popover" description="Panel kecil untuk pilihan tambahan atau input kontekstual." code={'<Popover>\n  <PopoverTrigger>Open filters</PopoverTrigger>\n  <PopoverContent>\n    <PopoverTitle>Quick filters</PopoverTitle>\n    <PopoverDescription>Choose what to display.</PopoverDescription>\n  </PopoverContent>\n</Popover>'}>
-            <Popover><PopoverTrigger className="rounded-ui-md border-border bg-background text-foreground h-9 border px-3 text-sm">Open filters</PopoverTrigger><PopoverContent><PopoverTitle>Quick filters</PopoverTitle><PopoverDescription>Choose what to display in your report.</PopoverDescription></PopoverContent></Popover>
+          <ComponentSection id="popover" name="Popover" description="Panel kecil untuk pilihan tambahan atau input kontekstual." code={'<Popover>\n  <Popover.Trigger>Open filters</Popover.Trigger>\n  <Popover.Content>\n    <Popover.Title>Quick filters</Popover.Title>\n    <Popover.Description>Choose what to display.</Popover.Description>\n  </Popover.Content>\n</Popover>'}>
+            <Popover><Popover.Trigger className="rounded-ui-md border-border bg-background text-foreground h-9 border px-3 text-sm">Open filters</Popover.Trigger><Popover.Content><Popover.Title>Quick filters</Popover.Title><Popover.Description>Choose what to display in your report.</Popover.Description></Popover.Content></Popover>
           </ComponentSection>
-          <ComponentSection id="radio-group" name="Radio group" description="Pilih satu opsi dari beberapa pilihan yang saling eksklusif." code={'<RadioGroup defaultValue="comfortable">\n  <RadioGroupItem value="compact" aria-label="Compact" /> Compact\n  <RadioGroupItem value="comfortable" aria-label="Comfortable" /> Comfortable\n</RadioGroup>'}>
-            <RadioGroup defaultValue="comfortable" className="max-w-xs"><div className="radio-option"><RadioGroupItem value="compact" aria-label="Compact" /><Label>Compact spacing</Label></div><div className="radio-option"><RadioGroupItem value="comfortable" aria-label="Comfortable" /><Label>Comfortable spacing</Label></div><div className="radio-option"><RadioGroupItem value="spacious" aria-label="Spacious" /><Label>Spacious spacing</Label></div></RadioGroup>
+          <ComponentSection id="radio-group" name="Radio group" description="Pilih satu opsi dari beberapa pilihan yang saling eksklusif." code={'<RadioGroup defaultValue="comfortable">\n  <RadioGroup.Item value="compact" aria-label="Compact" /> Compact\n  <RadioGroup.Item value="comfortable" aria-label="Comfortable" /> Comfortable\n</RadioGroup>'}>
+            <RadioGroup defaultValue="comfortable" className="max-w-xs"><div className="radio-option"><RadioGroup.Item value="compact" aria-label="Compact" /><Label>Compact spacing</Label></div><div className="radio-option"><RadioGroup.Item value="comfortable" aria-label="Comfortable" /><Label>Comfortable spacing</Label></div><div className="radio-option"><RadioGroup.Item value="spacious" aria-label="Spacious" /><Label>Spacious spacing</Label></div></RadioGroup>
           </ComponentSection>
-          <ComponentSection id="toggle-group" name="Toggle group" description="Pilihan tampilan ringkas dengan satu atau beberapa nilai aktif." code={'<ToggleGroup defaultValue={["grid"]} aria-label="View mode">\n  <ToggleGroupItem value="list">List</ToggleGroupItem>\n  <ToggleGroupItem value="grid">Grid</ToggleGroupItem>\n</ToggleGroup>'}>
-            <ToggleGroup defaultValue={["grid"]} aria-label="View mode"><ToggleGroupItem value="list">List</ToggleGroupItem><ToggleGroupItem value="grid">Grid</ToggleGroupItem><ToggleGroupItem value="board">Board</ToggleGroupItem></ToggleGroup>
+          <ComponentSection id="toggle-group" name="Toggle group" description="Pilihan tampilan ringkas dengan satu atau beberapa nilai aktif." code={'<ToggleGroup defaultValue={["grid"]} aria-label="View mode">\n  <ToggleGroup.Item value="list">List</ToggleGroup.Item>\n  <ToggleGroup.Item value="grid">Grid</ToggleGroup.Item>\n</ToggleGroup>'}>
+            <ToggleGroup defaultValue={["grid"]} aria-label="View mode"><ToggleGroup.Item value="list">List</ToggleGroup.Item><ToggleGroup.Item value="grid">Grid</ToggleGroup.Item><ToggleGroup.Item value="board">Board</ToggleGroup.Item></ToggleGroup>
           </ComponentSection>
-          <ComponentSection id="breadcrumb" name="Breadcrumb" description="Menunjukkan posisi halaman dalam hierarki navigasi." code={'<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href="#">Home</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem><BreadcrumbPage>Settings</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>'}>
-            <Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href="#getting-started">Workspace</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink href="#card">Settings</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>Members</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>
+          <ComponentSection id="breadcrumb" name="Breadcrumb" description="Menunjukkan posisi halaman dalam hierarki navigasi." code={'<Breadcrumb>\n  <Breadcrumb.List>\n    <Breadcrumb.Item><Breadcrumb.Link href="#">Home</Breadcrumb.Link></Breadcrumb.Item>\n    <Breadcrumb.Separator />\n    <Breadcrumb.Item><Breadcrumb.Page>Settings</Breadcrumb.Page></Breadcrumb.Item>\n  </Breadcrumb.List>\n</Breadcrumb>'}>
+            <Breadcrumb><Breadcrumb.List><Breadcrumb.Item><Breadcrumb.Link href="#getting-started">Workspace</Breadcrumb.Link></Breadcrumb.Item><Breadcrumb.Separator /><Breadcrumb.Item><Breadcrumb.Link href="#card">Settings</Breadcrumb.Link></Breadcrumb.Item><Breadcrumb.Separator /><Breadcrumb.Item><Breadcrumb.Page>Members</Breadcrumb.Page></Breadcrumb.Item></Breadcrumb.List></Breadcrumb>
           </ComponentSection>
-          <ComponentSection id="field" name="Field" description="Field menghubungkan label, deskripsi, dan pesan validasi dengan kontrol form." code={'<Field name="email">\n  <FieldLabel>Email</FieldLabel>\n  <Input type="email" />\n  <FieldDescription>Work email preferred.</FieldDescription>\n  <FieldError />\n</Field>'}>
-            <Field name="email" className="field-doc"><FieldLabel>Email address</FieldLabel><Input type="email" placeholder="you@company.com" /><FieldDescription>Use your work email address.</FieldDescription><FieldError /></Field>
+          <ComponentSection id="field" name="Field" description="Field menghubungkan label, deskripsi, dan pesan validasi dengan kontrol form." code={'<Field name="email">\n  <Field.Label>Email</Field.Label>\n  <Input type="email" />\n  <Field.Description>Work email preferred.</Field.Description>\n  <Field.Error />\n</Field>'}>
+            <Field name="email" className="field-doc"><Field.Label>Email address</Field.Label><Input type="email" placeholder="you@company.com" /><Field.Description>Use your work email address.</Field.Description><Field.Error /></Field>
           </ComponentSection>
           <ComponentSection id="slider" name="Slider" description="Atur nilai dalam rentang dengan mouse, keyboard, atau sentuhan." code={'<Slider defaultValue={35} min={0} max={100} aria-label="Volume" />'}>
             <Slider className="slider-doc" defaultValue={35} min={0} max={100} aria-label="Volume" />
           </ComponentSection>
-          <ComponentSection id="number-field" name="Number field" description="Input angka dengan tombol increment dan decrement." code={'<NumberField defaultValue={2} min={1} max={10}>\n  <NumberFieldGroup>\n    <NumberFieldDecrement />\n    <NumberFieldInput aria-label="Seats" />\n    <NumberFieldIncrement />\n  </NumberFieldGroup>\n</NumberField>'}>
-            <NumberField defaultValue={2} min={1} max={10} className="number-doc"><NumberFieldGroup><NumberFieldDecrement aria-label="Decrease seats" /><NumberFieldInput aria-label="Seats" /><NumberFieldIncrement aria-label="Increase seats" /></NumberFieldGroup></NumberField>
+          <ComponentSection id="number-field" name="Number field" description="Input angka dengan tombol increment dan decrement." code={'<NumberField defaultValue={2} min={1} max={10}>\n  <NumberField.Group>\n    <NumberField.Decrement />\n    <NumberField.Input aria-label="Seats" />\n    <NumberField.Increment />\n  </NumberField.Group>\n</NumberField>'}>
+            <NumberField defaultValue={2} min={1} max={10} className="number-doc"><NumberField.Group><NumberField.Decrement aria-label="Decrease seats" /><NumberField.Input aria-label="Seats" /><NumberField.Increment aria-label="Increase seats" /></NumberField.Group></NumberField>
           </ComponentSection>
-          <ComponentSection id="collapsible" name="Collapsible" description="Tampilkan atau sembunyikan bagian konten secara interaktif." code={'<Collapsible>\n  <CollapsibleTrigger>Show details</CollapsibleTrigger>\n  <CollapsibleContent>Additional information.</CollapsibleContent>\n</Collapsible>'}>
-            <Collapsible className="collapsible-doc"><CollapsibleTrigger>Show additional details</CollapsibleTrigger><CollapsibleContent className="collapsible-panel">More information is available when you need it.</CollapsibleContent></Collapsible>
+          <ComponentSection id="collapsible" name="Collapsible" description="Tampilkan atau sembunyikan bagian konten secara interaktif." code={'<Collapsible>\n  <Collapsible.Trigger>Show details</Collapsible.Trigger>\n  <Collapsible.Content>Additional information.</Collapsible.Content>\n</Collapsible>'}>
+            <Collapsible className="collapsible-doc"><Collapsible.Trigger>Show additional details</Collapsible.Trigger><Collapsible.Content className="collapsible-panel">More information is available when you need it.</Collapsible.Content></Collapsible>
           </ComponentSection>
-          <ComponentSection id="alert-dialog" name="Alert dialog" description="Konfirmasi tindakan penting sebelum dijalankan." code={'<AlertDialog>\n  <AlertDialogTrigger>Delete project</AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>Delete project?</AlertDialogTitle>\n      <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction variant="danger">Delete</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>'}>
-            <AlertDialog><AlertDialogTrigger className="rounded-ui-md bg-danger text-danger-foreground h-10 px-4 text-sm font-medium">Delete project</AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Delete project?</AlertDialogTitle><AlertDialogDescription>This action cannot be undone. All project data will be removed permanently.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction variant="danger">Delete project</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
+          <ComponentSection id="alert-dialog" name="Alert dialog" description="Konfirmasi tindakan penting sebelum dijalankan." code={'<AlertDialog>\n  <AlertDialog.Trigger>Delete project</AlertDialog.Trigger>\n  <AlertDialog.Content>\n    <AlertDialog.Header>\n      <AlertDialog.Title>Delete project?</AlertDialog.Title>\n      <AlertDialog.Description>This action cannot be undone.</AlertDialog.Description>\n    </AlertDialog.Header>\n    <AlertDialog.Footer>\n      <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>\n      <AlertDialog.Action variant="danger">Delete</AlertDialog.Action>\n    </AlertDialog.Footer>\n  </AlertDialog.Content>\n</AlertDialog>'}>
+            <AlertDialog><AlertDialog.Trigger className="rounded-ui-md bg-danger text-danger-foreground h-10 px-4 text-sm font-medium">Delete project</AlertDialog.Trigger><AlertDialog.Content><AlertDialog.Header><AlertDialog.Title>Delete project?</AlertDialog.Title><AlertDialog.Description>This action cannot be undone. All project data will be removed permanently.</AlertDialog.Description></AlertDialog.Header><AlertDialog.Footer><AlertDialog.Cancel>Cancel</AlertDialog.Cancel><AlertDialog.Action variant="danger">Delete project</AlertDialog.Action></AlertDialog.Footer></AlertDialog.Content></AlertDialog>
           </ComponentSection>
-          <ComponentSection id="sheet" name="Sheet" description="Panel samping untuk pengaturan atau detail yang lebih panjang." code={'<Sheet>\n  <SheetTrigger>Open sheet</SheetTrigger>\n  <SheetContent>\n    <SheetHeader>\n      <SheetTitle>Workspace settings</SheetTitle>\n      <SheetDescription>Update how your team works.</SheetDescription>\n    </SheetHeader>\n    <SheetFooter>\n      <SheetClose>Cancel</SheetClose>\n      <Button>Save changes</Button>\n    </SheetFooter>\n  </SheetContent>\n</Sheet>'}>
-            <div className="demo-row"><Sheet><SheetTrigger className="rounded-ui-md border-border bg-background text-foreground h-10 border px-4 text-sm font-medium">Open sheet</SheetTrigger><SheetContent><SheetHeader><SheetTitle>Workspace settings</SheetTitle><SheetDescription>Update how your team works and who can access this workspace.</SheetDescription></SheetHeader><SheetFooter><SheetClose className="rounded-ui-md border-border text-foreground hover:bg-muted h-10 border px-4 text-sm font-medium">Cancel</SheetClose><Button>Save changes</Button></SheetFooter></SheetContent></Sheet><Sheet><SheetTrigger className="rounded-ui-md border-border bg-background text-foreground h-10 border px-4 text-sm font-medium">Open from left</SheetTrigger><SheetContent side="left"><SheetHeader><SheetTitle>Navigation</SheetTitle><SheetDescription>Jump to another section of your workspace.</SheetDescription></SheetHeader></SheetContent></Sheet></div>
+          <ComponentSection id="sheet" name="Sheet" description="Panel samping untuk pengaturan atau detail yang lebih panjang." code={'<Sheet>\n  <Sheet.Trigger>Open sheet</Sheet.Trigger>\n  <Sheet.Content>\n    <Sheet.Header>\n      <Sheet.Title>Workspace settings</Sheet.Title>\n      <Sheet.Description>Update how your team works.</Sheet.Description>\n    </Sheet.Header>\n    <Sheet.Footer>\n      <Sheet.Close>Cancel</Sheet.Close>\n      <Button>Save changes</Button>\n    </Sheet.Footer>\n  </Sheet.Content>\n</Sheet>'}>
+            <div className="demo-row"><Sheet><Sheet.Trigger className="rounded-ui-md border-border bg-background text-foreground h-10 border px-4 text-sm font-medium">Open sheet</Sheet.Trigger><Sheet.Content><Sheet.Header><Sheet.Title>Workspace settings</Sheet.Title><Sheet.Description>Update how your team works and who can access this workspace.</Sheet.Description></Sheet.Header><Sheet.Footer><Sheet.Close className="rounded-ui-md border-border text-foreground hover:bg-muted h-10 border px-4 text-sm font-medium">Cancel</Sheet.Close><Button>Save changes</Button></Sheet.Footer></Sheet.Content></Sheet><Sheet><Sheet.Trigger className="rounded-ui-md border-border bg-background text-foreground h-10 border px-4 text-sm font-medium">Open from left</Sheet.Trigger><Sheet.Content side="left"><Sheet.Header><Sheet.Title>Navigation</Sheet.Title><Sheet.Description>Jump to another section of your workspace.</Sheet.Description></Sheet.Header></Sheet.Content></Sheet></div>
           </ComponentSection>
           <ComponentSection id="scroll-area" name="Scroll area" description="Area gulir dengan scrollbar ringan yang mengikuti tema." code={'<ScrollArea className="h-40 w-full max-w-md">\n  <div className="p-4">Long content goes here.</div>\n</ScrollArea>'}>
             <ScrollArea className="scroll-demo"><div className="scroll-content"><p>Scroll areas keep long content contained without changing the surrounding layout.</p><p>Custom scrollbars stay out of the way until the user starts scrolling or hovers over the region.</p><p>Keyboard navigation and native scrolling behavior are preserved.</p><p>Use a fixed height or max height so the overflow state has a clear boundary.</p></div></ScrollArea>
@@ -514,53 +384,53 @@ function Docs() {
           <ComponentSection id="toast" name="Toast" description="Notifikasi singkat untuk hasil tindakan pengguna." code={'<ToastProvider>\n  <App />\n  <Toaster />\n</ToastProvider>\n\nconst { add } = useToastManager();\nadd({ title: "Changes saved", description: "Your settings are up to date." });'}>
             <ToastDemo />
           </ComponentSection>
-          <ComponentSection id="pagination" name="Pagination" description="Navigasi halaman untuk tabel dan daftar data." code={'<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationPrevious href="#page-1" /></PaginationItem>\n    <PaginationItem><PaginationLink href="#page-1">1</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationLink href="#page-2" isActive>2</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationEllipsis /></PaginationItem>\n    <PaginationItem><PaginationNext href="#page-3" /></PaginationItem>\n  </PaginationContent>\n</Pagination>'}>
-            <Pagination><PaginationContent><PaginationItem><PaginationPrevious href="#pagination" /></PaginationItem><PaginationItem><PaginationLink href="#pagination">1</PaginationLink></PaginationItem><PaginationItem><PaginationLink href="#pagination" isActive>2</PaginationLink></PaginationItem><PaginationItem><PaginationLink href="#pagination">3</PaginationLink></PaginationItem><PaginationItem><PaginationEllipsis /></PaginationItem><PaginationItem><PaginationLink href="#pagination">8</PaginationLink></PaginationItem><PaginationItem><PaginationNext href="#pagination" /></PaginationItem></PaginationContent></Pagination>
+          <ComponentSection id="pagination" name="Pagination" description="Navigasi halaman untuk tabel dan daftar data." code={'<Pagination>\n  <Pagination.Content>\n    <Pagination.Item><Pagination.Previous href="#page-1" /></Pagination.Item>\n    <Pagination.Item><Pagination.Link href="#page-1">1</Pagination.Link></Pagination.Item>\n    <Pagination.Item><Pagination.Link href="#page-2" isActive>2</Pagination.Link></Pagination.Item>\n    <Pagination.Item><Pagination.Ellipsis /></Pagination.Item>\n    <Pagination.Item><Pagination.Next href="#page-3" /></Pagination.Item>\n  </Pagination.Content>\n</Pagination>'}>
+            <Pagination><Pagination.Content><Pagination.Item><Pagination.Previous href="#pagination" /></Pagination.Item><Pagination.Item><Pagination.Link href="#pagination">1</Pagination.Link></Pagination.Item><Pagination.Item><Pagination.Link href="#pagination" isActive>2</Pagination.Link></Pagination.Item><Pagination.Item><Pagination.Link href="#pagination">3</Pagination.Link></Pagination.Item><Pagination.Item><Pagination.Ellipsis /></Pagination.Item><Pagination.Item><Pagination.Link href="#pagination">8</Pagination.Link></Pagination.Item><Pagination.Item><Pagination.Next href="#pagination" /></Pagination.Item></Pagination.Content></Pagination>
           </ComponentSection>
-          <ComponentSection id="combobox" name="Combobox" description="Cari dan pilih satu item dari daftar yang bisa difilter." code={'<Combobox items={fruits} itemToStringLabel={(item) => item.label}>\n  <ComboboxInputGroup>\n    <ComboboxInput aria-label="Choose a fruit" placeholder="Search fruits…" />\n  </ComboboxInputGroup>\n  <ComboboxContent>\n    {fruits.map((fruit) => (\n      <ComboboxItem key={fruit.value} value={fruit}>\n        {fruit.label}\n      </ComboboxItem>\n    ))}\n  </ComboboxContent>\n</Combobox>'}>
+          <ComponentSection id="combobox" name="Combobox" description="Cari dan pilih satu item dari daftar yang bisa difilter." code={'<Combobox items={fruits} itemToStringLabel={(item) => item.label}>\n  <Combobox.InputGroup>\n    <Combobox.Input aria-label="Choose a fruit" placeholder="Search fruits…" />\n  </Combobox.InputGroup>\n  <Combobox.Content>\n    {fruits.map((fruit) => (\n      <Combobox.Item key={fruit.value} value={fruit}>\n        {fruit.label}\n      </Combobox.Item>\n    ))}\n  </Combobox.Content>\n</Combobox>'}>
             <Combobox items={[{ label: "Apple", value: "apple" }, { label: "Banana", value: "banana" }, { label: "Mango", value: "mango" }, { label: "Orange", value: "orange" }]} itemToStringLabel={(item: { label: string }) => item.label}>
-              <ComboboxInputGroup><ComboboxInput aria-label="Choose a fruit" placeholder="Search fruits…" /></ComboboxInputGroup>
-              <ComboboxContent>{(item: { label: string; value: string }) => <ComboboxItem key={item.value} value={item}>{item.label}</ComboboxItem>}</ComboboxContent>
+              <Combobox.InputGroup><Combobox.Input aria-label="Choose a fruit" placeholder="Search fruits…" /></Combobox.InputGroup>
+              <Combobox.Content>{(item: { label: string; value: string }) => <Combobox.Item key={item.value} value={item}>{item.label}</Combobox.Item>}</Combobox.Content>
             </Combobox>
           </ComponentSection>
           <ComponentSection id="meter" name="Meter" description="Menampilkan progress non-interaktif atau kapasitas yang terukur." code={'<Meter label="Storage used" value={72} max={100} variant="warning" />'}>
             <div className="meter-demo"><Meter label="Storage used" value={72} max={100} variant="warning" /><Meter label="Monthly target" value={18} max={24} variant="success" /></div>
           </ComponentSection>
-          <ComponentSection id="toolbar" name="Toolbar" description="Kumpulan aksi terkait dengan navigasi keyboard yang efisien." code={'<Toolbar aria-label="Text formatting">\n  <ToolbarGroup aria-label="Text style">\n    <ToolbarButton aria-label="Bold">B</ToolbarButton>\n    <ToolbarButton aria-label="Italic">I</ToolbarButton>\n  </ToolbarGroup>\n  <ToolbarSeparator />\n  <ToolbarButton aria-label="Add link">Link</ToolbarButton>\n</Toolbar>'}>
-            <Toolbar aria-label="Text formatting"><ToolbarGroup aria-label="Text style"><ToolbarButton aria-label="Bold"><strong>B</strong></ToolbarButton><ToolbarButton aria-label="Italic"><em>I</em></ToolbarButton><ToolbarButton aria-label="Underline"><u>U</u></ToolbarButton></ToolbarGroup><ToolbarSeparator /><ToolbarButton aria-label="Add link">Link</ToolbarButton></Toolbar>
+          <ComponentSection id="toolbar" name="Toolbar" description="Kumpulan aksi terkait dengan navigasi keyboard yang efisien." code={'<Toolbar aria-label="Text formatting">\n  <Toolbar.Group aria-label="Text style">\n    <Toolbar.Button aria-label="Bold">B</Toolbar.Button>\n    <Toolbar.Button aria-label="Italic">I</Toolbar.Button>\n  </Toolbar.Group>\n  <Toolbar.Separator />\n  <Toolbar.Button aria-label="Add link">Link</Toolbar.Button>\n</Toolbar>'}>
+            <Toolbar aria-label="Text formatting"><Toolbar.Group aria-label="Text style"><Toolbar.Button aria-label="Bold"><strong>B</strong></Toolbar.Button><Toolbar.Button aria-label="Italic"><em>I</em></Toolbar.Button><Toolbar.Button aria-label="Underline"><u>U</u></Toolbar.Button></Toolbar.Group><Toolbar.Separator /><Toolbar.Button aria-label="Add link">Link</Toolbar.Button></Toolbar>
           </ComponentSection>
-          <ComponentSection id="context-menu" name="Context menu" description="Menu aksi kontekstual yang dibuka dengan klik kanan atau keyboard." code={'<ContextMenu>\n  <ContextMenuTrigger>Right-click this card</ContextMenuTrigger>\n  <ContextMenuContent>\n    <ContextMenuItem>Rename</ContextMenuItem>\n    <ContextMenuItem>Duplicate</ContextMenuItem>\n    <ContextMenuSeparator />\n    <ContextMenuItem>Delete</ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>'}>
-            <ContextMenu><ContextMenuTrigger className="context-demo">Right-click this card</ContextMenuTrigger><ContextMenuContent><ContextMenuItem>Rename</ContextMenuItem><ContextMenuItem>Duplicate</ContextMenuItem><ContextMenuSeparator /><ContextMenuItem>Delete</ContextMenuItem></ContextMenuContent></ContextMenu>
+          <ComponentSection id="context-menu" name="Context menu" description="Menu aksi kontekstual yang dibuka dengan klik kanan atau keyboard." code={'<ContextMenu>\n  <ContextMenu.Trigger>Right-click this card</ContextMenu.Trigger>\n  <ContextMenu.Content>\n    <ContextMenu.Item>Rename</ContextMenu.Item>\n    <ContextMenu.Item>Duplicate</ContextMenu.Item>\n    <ContextMenu.Separator />\n    <ContextMenu.Item>Delete</ContextMenu.Item>\n  </ContextMenu.Content>\n</ContextMenu>'}>
+            <ContextMenu><ContextMenu.Trigger className="context-demo">Right-click this card</ContextMenu.Trigger><ContextMenu.Content><ContextMenu.Item>Rename</ContextMenu.Item><ContextMenu.Item>Duplicate</ContextMenu.Item><ContextMenu.Separator /><ContextMenu.Item>Delete</ContextMenu.Item></ContextMenu.Content></ContextMenu>
           </ComponentSection>
-          <ComponentSection id="otp-field" name="OTP field" description="Input kode verifikasi satu karakter per slot dengan dukungan paste." code={'<OTPField length={6} aria-label="Verification code">\n  <OTPFieldInput />\n  <OTPFieldInput />\n  <OTPFieldInput />\n  <OTPFieldSeparator />\n  <OTPFieldInput />\n  <OTPFieldInput />\n  <OTPFieldInput />\n</OTPField>'}>
-            <OTPField length={6} aria-label="Verification code"><OTPFieldInput /><OTPFieldInput /><OTPFieldInput /><OTPFieldSeparator /><OTPFieldInput /><OTPFieldInput /><OTPFieldInput /></OTPField>
+          <ComponentSection id="otp-field" name="OTP field" description="Input kode verifikasi satu karakter per slot dengan dukungan paste." code={'<OTPField length={6} aria-label="Verification code">\n  <OTPField.Input />\n  <OTPField.Input />\n  <OTPField.Input />\n  <OTPField.Separator />\n  <OTPField.Input />\n  <OTPField.Input />\n  <OTPField.Input />\n</OTPField>'}>
+            <OTPField length={6} aria-label="Verification code"><OTPField.Input /><OTPField.Input /><OTPField.Input /><OTPField.Separator /><OTPField.Input /><OTPField.Input /><OTPField.Input /></OTPField>
           </ComponentSection>
-          <ComponentSection id="autocomplete" name="Autocomplete" description="Saran pilihan saat pengguna mengetik, tanpa memaksa pilihan dari daftar." code={'<Autocomplete items={tags} itemToStringValue={(tag) => tag.label}>\n  <AutocompleteInput aria-label="Search tags" placeholder="Type a tag…" />\n  <AutocompleteContent>\n    <AutocompleteItem value={tags[0]}>{tags[0].label}</AutocompleteItem>\n    <AutocompleteItem value={tags[1]}>{tags[1].label}</AutocompleteItem>\n  </AutocompleteContent>\n</Autocomplete>'}>
-            <div className="autocomplete-demo"><Autocomplete items={[{ label: "Design", value: "design" }, { label: "Engineering", value: "engineering" }, { label: "Operations", value: "operations" }]} itemToStringValue={(tag: { label: string; value: string }) => tag.label}><AutocompleteInputGroup><AutocompleteInput aria-label="Search tags" placeholder="Type a team…" /></AutocompleteInputGroup><AutocompleteContent><AutocompleteItem value={{ label: "Design", value: "design" }}>Design</AutocompleteItem><AutocompleteItem value={{ label: "Engineering", value: "engineering" }}>Engineering</AutocompleteItem><AutocompleteItem value={{ label: "Operations", value: "operations" }}>Operations</AutocompleteItem></AutocompleteContent></Autocomplete></div>
+          <ComponentSection id="autocomplete" name="Autocomplete" description="Saran pilihan saat pengguna mengetik, tanpa memaksa pilihan dari daftar." code={'<Autocomplete items={tags} itemToStringValue={(tag) => tag.label}>\n  <Autocomplete.Input aria-label="Search tags" placeholder="Type a tag…" />\n  <Autocomplete.Content>\n    <Autocomplete.Item value={tags[0]}>{tags[0].label}</Autocomplete.Item>\n    <Autocomplete.Item value={tags[1]}>{tags[1].label}</Autocomplete.Item>\n  </Autocomplete.Content>\n</Autocomplete>'}>
+            <div className="autocomplete-demo"><Autocomplete items={[{ label: "Design", value: "design" }, { label: "Engineering", value: "engineering" }, { label: "Operations", value: "operations" }]} itemToStringValue={(tag: { label: string; value: string }) => tag.label}><Autocomplete.InputGroup><Autocomplete.Input aria-label="Search tags" placeholder="Type a team…" /></Autocomplete.InputGroup><Autocomplete.Content><Autocomplete.Item value={{ label: "Design", value: "design" }}>Design</Autocomplete.Item><Autocomplete.Item value={{ label: "Engineering", value: "engineering" }}>Engineering</Autocomplete.Item><Autocomplete.Item value={{ label: "Operations", value: "operations" }}>Operations</Autocomplete.Item></Autocomplete.Content></Autocomplete></div>
           </ComponentSection>
-          <ComponentSection id="fieldset" name="Fieldset" description="Mengelompokkan kontrol form di bawah satu legend yang terasosiasi." code={'<Fieldset>\n  <FieldsetLegend>Contact details</FieldsetLegend>\n  <Field name="email">\n    <FieldLabel>Email</FieldLabel>\n    <Input type="email" />\n  </Field>\n</Fieldset>'}>
-            <Fieldset className="fieldset-demo"><FieldsetLegend>Contact details</FieldsetLegend><Field name="contact-email" className="field-doc"><FieldLabel>Email address</FieldLabel><Input type="email" placeholder="you@company.com" /></Field><Field name="contact-role" className="field-doc"><FieldLabel>Role</FieldLabel><Input placeholder="e.g. Product designer" /></Field></Fieldset>
+          <ComponentSection id="fieldset" name="Fieldset" description="Mengelompokkan kontrol form di bawah satu legend yang terasosiasi." code={'<Fieldset>\n  <Fieldset.Legend>Contact details</Fieldset.Legend>\n  <Field name="email">\n    <Field.Label>Email</Field.Label>\n    <Input type="email" />\n  </Field>\n</Fieldset>'}>
+            <Fieldset className="fieldset-demo"><Fieldset.Legend>Contact details</Fieldset.Legend><Field name="contact-email" className="field-doc"><Field.Label>Email address</Field.Label><Input type="email" placeholder="you@company.com" /></Field><Field name="contact-role" className="field-doc"><Field.Label>Role</Field.Label><Input placeholder="e.g. Product designer" /></Field></Fieldset>
           </ComponentSection>
-          <ComponentSection id="menubar" name="Menubar" description="Menu tingkat aplikasi dengan perpindahan antar-menu menggunakan keyboard." code={'<Menubar aria-label="Application menu">\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>New project</MenubarItem>\n      <MenubarItem>Open…</MenubarItem>\n      <MenubarSeparator />\n      <MenubarItem>Settings</MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>'}>
-            <Menubar aria-label="Application menu"><MenubarMenu><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem>New project</MenubarItem><MenubarItem>Open…</MenubarItem><MenubarSeparator /><MenubarItem>Settings</MenubarItem></MenubarContent></MenubarMenu><MenubarMenu><MenubarTrigger>Edit</MenubarTrigger><MenubarContent><MenubarItem>Undo</MenubarItem><MenubarItem>Redo</MenubarItem></MenubarContent></MenubarMenu><MenubarMenu><MenubarTrigger>View</MenubarTrigger><MenubarContent><MenubarItem>Zoom in</MenubarItem><MenubarItem>Zoom out</MenubarItem></MenubarContent></MenubarMenu></Menubar>
+          <ComponentSection id="menubar" name="Menubar" description="Menu tingkat aplikasi dengan perpindahan antar-menu menggunakan keyboard." code={'<Menubar aria-label="Application menu">\n  <Menubar.Menu>\n    <Menubar.Trigger>File</Menubar.Trigger>\n    <Menubar.Content>\n      <Menubar.Item>New project</Menubar.Item>\n      <Menubar.Item>Open…</Menubar.Item>\n      <Menubar.Separator />\n      <Menubar.Item>Settings</Menubar.Item>\n    </Menubar.Content>\n  </Menubar.Menu>\n</Menubar>'}>
+            <Menubar aria-label="Application menu"><Menubar.Menu><Menubar.Trigger>File</Menubar.Trigger><Menubar.Content><Menubar.Item>New project</Menubar.Item><Menubar.Item>Open…</Menubar.Item><Menubar.Separator /><Menubar.Item>Settings</Menubar.Item></Menubar.Content></Menubar.Menu><Menubar.Menu><Menubar.Trigger>Edit</Menubar.Trigger><Menubar.Content><Menubar.Item>Undo</Menubar.Item><Menubar.Item>Redo</Menubar.Item></Menubar.Content></Menubar.Menu><Menubar.Menu><Menubar.Trigger>View</Menubar.Trigger><Menubar.Content><Menubar.Item>Zoom in</Menubar.Item><Menubar.Item>Zoom out</Menubar.Item></Menubar.Content></Menubar.Menu></Menubar>
           </ComponentSection>
-          <ComponentSection id="navigation-menu" name="Navigation menu" description="Navigasi situs dengan panel dropdown yang tetap ramah keyboard." code={'<NavigationMenu>\n  <NavigationMenuList>\n    <NavigationMenuItem>\n      <NavigationMenuTrigger>Products</NavigationMenuTrigger>\n      <NavigationMenuContent>\n        <NavigationMenuLink href="#overview">Overview</NavigationMenuLink>\n        <NavigationMenuLink href="#integrations">Integrations</NavigationMenuLink>\n      </NavigationMenuContent>\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>'}>
-            <NavigationMenu><NavigationMenuList><NavigationMenuItem><NavigationMenuTrigger>Products</NavigationMenuTrigger><NavigationMenuContent><div className="navigation-links"><NavigationMenuLink href="#getting-started"><strong>Overview</strong><span>Explore the component library.</span></NavigationMenuLink><NavigationMenuLink href="#components"><strong>Components</strong><span>Browse controls and patterns.</span></NavigationMenuLink></div></NavigationMenuContent></NavigationMenuItem><NavigationMenuItem><NavigationMenuTrigger>Resources</NavigationMenuTrigger><NavigationMenuContent><div className="navigation-links"><NavigationMenuLink href="#getting-started"><strong>Getting started</strong><span>Install and use walidui.</span></NavigationMenuLink></div></NavigationMenuContent></NavigationMenuItem><NavigationMenuItem><NavigationMenuLink href="https://github.com/walidsj/walid-ui">GitHub</NavigationMenuLink></NavigationMenuItem></NavigationMenuList><NavigationMenuPortal><NavigationMenuPositioner sideOffset={4} className="z-50"><NavigationMenuPopup><NavigationMenuViewport /></NavigationMenuPopup></NavigationMenuPositioner></NavigationMenuPortal></NavigationMenu>
+          <ComponentSection id="navigation-menu" name="Navigation menu" description="Navigasi situs dengan panel dropdown yang tetap ramah keyboard." code={'<NavigationMenu>\n  <NavigationMenu.List>\n    <NavigationMenu.Item>\n      <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>\n      <NavigationMenu.Content>\n        <NavigationMenu.Link href="#overview">Overview</NavigationMenu.Link>\n        <NavigationMenu.Link href="#integrations">Integrations</NavigationMenu.Link>\n      </NavigationMenu.Content>\n    </NavigationMenu.Item>\n  </NavigationMenu.List>\n</NavigationMenu>'}>
+            <NavigationMenu><NavigationMenu.List><NavigationMenu.Item><NavigationMenu.Trigger>Products</NavigationMenu.Trigger><NavigationMenu.Content><div className="navigation-links"><NavigationMenu.Link href="#getting-started"><strong>Overview</strong><span>Explore the component library.</span></NavigationMenu.Link><NavigationMenu.Link href="#components"><strong>Components</strong><span>Browse controls and patterns.</span></NavigationMenu.Link></div></NavigationMenu.Content></NavigationMenu.Item><NavigationMenu.Item><NavigationMenu.Trigger>Resources</NavigationMenu.Trigger><NavigationMenu.Content><div className="navigation-links"><NavigationMenu.Link href="#getting-started"><strong>Getting started</strong><span>Install and use walidui.</span></NavigationMenu.Link></div></NavigationMenu.Content></NavigationMenu.Item><NavigationMenu.Item><NavigationMenu.Link href="https://github.com/walidsj/walid-ui">GitHub</NavigationMenu.Link></NavigationMenu.Item></NavigationMenu.List><NavigationMenu.Portal><NavigationMenu.Positioner sideOffset={4} className="z-50"><NavigationMenu.Popup><NavigationMenu.Viewport /></NavigationMenu.Popup></NavigationMenu.Positioner></NavigationMenu.Portal></NavigationMenu>
           </ComponentSection>
           <ComponentSection id="checkbox-group" name="Checkbox group" description="Kelola nilai beberapa checkbox yang berbagi state." code={'<CheckboxGroup defaultValue={["email"]} aria-label="Notification channels">\n  <label><Checkbox value="email" /> Email updates</label>\n  <label><Checkbox value="sms" /> SMS alerts</label>\n</CheckboxGroup>'}>
             <CheckboxGroup defaultValue={["email"]} aria-label="Notification channels" className="checkbox-group-demo"><label><Checkbox value="email" /> Email updates</label><label><Checkbox value="sms" /> SMS alerts</label><label><Checkbox value="weekly" /> Weekly summary</label></CheckboxGroup>
           </ComponentSection>
-          <ComponentSection id="preview-card" name="Preview card" description="Tampilkan konteks tautan saat pointer diarahkan atau fokus keyboard." code={'<PreviewCard>\n  <PreviewCardTrigger href="https://example.com">Project handbook</PreviewCardTrigger>\n  <PreviewCardContent>\n    <strong>Project handbook</strong>\n    <p>Guides and resources for the team.</p>\n  </PreviewCardContent>\n</PreviewCard>'}>
-            <p className="preview-card-demo">Baca <PreviewCard><PreviewCardTrigger href="https://example.com" target="_blank">project handbook</PreviewCardTrigger><PreviewCardContent><strong>Project handbook</strong><p>Guides, standards, and useful resources for your team.</p></PreviewCardContent></PreviewCard> untuk panduan tim dan standar kerja.</p>
+          <ComponentSection id="preview-card" name="Preview card" description="Tampilkan konteks tautan saat pointer diarahkan atau fokus keyboard." code={'<PreviewCard>\n  <PreviewCard.Trigger href="https://example.com">Project handbook</PreviewCard.Trigger>\n  <PreviewCard.Content>\n    <strong>Project handbook</strong>\n    <p>Guides and resources for the team.</p>\n  </PreviewCard.Content>\n</PreviewCard>'}>
+            <p className="preview-card-demo">Baca <PreviewCard><PreviewCard.Trigger href="https://example.com" target="_blank">project handbook</PreviewCard.Trigger><PreviewCard.Content><strong>Project handbook</strong><p>Guides, standards, and useful resources for your team.</p></PreviewCard.Content></PreviewCard> untuk panduan tim dan standar kerja.</p>
           </ComponentSection>
-          <ComponentSection id="drawer" name="Drawer" description="Panel bawah dengan gesture swipe untuk konten atau aksi kontekstual." code={'<Drawer>\n  <DrawerTrigger>Open drawer</DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle>Share report</DrawerTitle>\n      <DrawerDescription>Choose how to share this report.</DrawerDescription>\n    </DrawerHeader>\n    <DrawerFooter><DrawerClose>Done</DrawerClose></DrawerFooter>\n  </DrawerContent>\n</Drawer>'}>
-            <Drawer><DrawerTrigger className="rounded-ui-md border-border bg-background text-foreground h-10 border px-4 text-sm font-medium">Open drawer</DrawerTrigger><DrawerContent><DrawerHeader><DrawerTitle>Share report</DrawerTitle><DrawerDescription>Choose how you want to share this report with your team.</DrawerDescription></DrawerHeader><div className="drawer-options"><Button variant="outline">Copy link</Button><Button variant="outline">Invite by email</Button></div><DrawerFooter><DrawerClose className="rounded-ui-md border-border text-foreground hover:bg-muted h-10 border px-4 text-sm font-medium">Done</DrawerClose></DrawerFooter></DrawerContent></Drawer>
+          <ComponentSection id="drawer" name="Drawer" description="Panel bawah dengan gesture swipe untuk konten atau aksi kontekstual." code={'<Drawer>\n  <Drawer.Trigger>Open drawer</Drawer.Trigger>\n  <Drawer.Content>\n    <Drawer.Header>\n      <Drawer.Title>Share report</Drawer.Title>\n      <Drawer.Description>Choose how to share this report.</Drawer.Description>\n    </Drawer.Header>\n    <Drawer.Footer><Drawer.Close>Done</Drawer.Close></Drawer.Footer>\n  </Drawer.Content>\n</Drawer>'}>
+            <Drawer><Drawer.Trigger className="rounded-ui-md border-border bg-background text-foreground h-10 border px-4 text-sm font-medium">Open drawer</Drawer.Trigger><Drawer.Content><Drawer.Header><Drawer.Title>Share report</Drawer.Title><Drawer.Description>Choose how you want to share this report with your team.</Drawer.Description></Drawer.Header><div className="drawer-options"><Button variant="outline">Copy link</Button><Button variant="outline">Invite by email</Button></div><Drawer.Footer><Drawer.Close className="rounded-ui-md border-border text-foreground hover:bg-muted h-10 border px-4 text-sm font-medium">Done</Drawer.Close></Drawer.Footer></Drawer.Content></Drawer>
           </ComponentSection>
           <ComponentSection id="toggle" name="Toggle" description="Tombol dua-keadaan untuk mengaktifkan preferensi atau mode." code={'<Toggle aria-label="Enable notifications" defaultPressed>Notifications</Toggle>'}>
             <Toggle aria-label="Enable notifications" defaultPressed>Notifications</Toggle>
           </ComponentSection>
-          <ComponentSection id="form" name="Form" description="Form HTML dengan pengumpulan nilai dan validasi terintegrasi Base UI." code={'<Form onFormSubmit={(values) => save(values)}>\n  <Field name="email">\n    <FieldLabel>Email</FieldLabel>\n    <Input type="email" required />\n    <FieldError />\n  </Field>\n  <Button type="submit">Save</Button>\n</Form>'}>
-            <Form className="form-demo" onFormSubmit={(values) => window.alert(`Submitted: ${JSON.stringify(values)}`)}><Field name="email"><FieldLabel>Email address</FieldLabel><Input type="email" placeholder="you@example.com" required /><FieldError /></Field><Button type="submit">Save</Button></Form>
+          <ComponentSection id="form" name="Form" description="Form HTML dengan pengumpulan nilai dan validasi terintegrasi Base UI." code={'<Form onFormSubmit={(values) => save(values)}>\n  <Field name="email">\n    <Field.Label>Email</Field.Label>\n    <Input type="email" required />\n    <Field.Error />\n  </Field>\n  <Button type="submit">Save</Button>\n</Form>'}>
+            <Form className="form-demo" onFormSubmit={(values) => window.alert(`Submitted: ${JSON.stringify(values)}`)}><Field name="email"><Field.Label>Email address</Field.Label><Input type="email" placeholder="you@example.com" required /><Field.Error /></Field><Button type="submit">Save</Button></Form>
           </ComponentSection>
           <ComponentSection id="container" name="Container" description="Membatasi lebar konten dan mempertahankan padding responsif di tepi viewport." code={'<Container>\n  <main>Page content</main>\n</Container>'}>
             <div className="container-demo"><Container><div>Content stays centered with responsive side padding.</div></Container></div>
@@ -574,8 +444,8 @@ function Docs() {
           <ComponentSection id="kbd" name="Keyboard key" description="Menampilkan label tombol keyboard secara semantik, misalnya shortcut." code={'<span>Open search <Kbd>⌘</Kbd> <Kbd>K</Kbd></span>'}>
             <p className="kbd-demo">Open search <Kbd>⌘</Kbd> <Kbd>K</Kbd></p>
           </ComponentSection>
-          <ComponentSection id="empty" name="Empty state" description="Pesan dan arahan yang jelas saat belum ada konten untuk ditampilkan." code={'<Empty>\n  <EmptyTitle>No reports yet</EmptyTitle>\n  <EmptyDescription>Create your first report to see it here.</EmptyDescription>\n  <Button>Create report</Button>\n</Empty>'}>
-            <Empty className="empty-demo"><EmptyTitle>No reports yet</EmptyTitle><EmptyDescription>Create your first report to see it here.</EmptyDescription><Button size="sm">Create report</Button></Empty>
+          <ComponentSection id="empty" name="Empty state" description="Pesan dan arahan yang jelas saat belum ada konten untuk ditampilkan." code={'<Empty>\n  <Empty.Title>No reports yet</Empty.Title>\n  <Empty.Description>Create your first report to see it here.</Empty.Description>\n  <Button>Create report</Button>\n</Empty>'}>
+            <Empty className="empty-demo"><Empty.Title>No reports yet</Empty.Title><Empty.Description>Create your first report to see it here.</Empty.Description><Button size="sm">Create report</Button></Empty>
           </ComponentSection>
           <ComponentSection id="inline-code" name="Inline code" description="Menandai nama package, properti, atau perintah di dalam teks." code={'<p>Install with <InlineCode>npm install @walidsj/react-ui</InlineCode>.</p>'}>
             <p className="inline-code-demo">Import the <InlineCode>@walidsj/react-ui</InlineCode> package and use the <InlineCode>Button</InlineCode> component.</p>
@@ -589,8 +459,8 @@ function Docs() {
           <ComponentSection id="visually-hidden" name="Visually hidden" description="Teks bantu yang tetap terbaca teknologi bantu dan dapat ditampilkan saat fokus keyboard." code={'<Button aria-label="Close dialog">\n  <CloseIcon />\n  <VisuallyHidden>Close</VisuallyHidden>\n</Button>'}>
             <Button variant="outline" aria-label="Close dialog"><span aria-hidden="true">×</span><VisuallyHidden>Close dialog</VisuallyHidden></Button>
           </ComponentSection>
-          <ComponentSection id="sidebar" name="Sidebar" description="Area navigasi samping yang dapat dikomposisikan dengan konten dan aksi aplikasi." code={'<Sidebar aria-label="Main navigation">\n  <SidebarHeader>Workspace</SidebarHeader>\n  <SidebarContent>\n    <SidebarGroup>\n      <SidebarGroupLabel>Workspace</SidebarGroupLabel>\n      <SidebarMenu>\n        <SidebarMenuItem>\n          <SidebarMenuButton href="/overview" aria-current="page">Overview</SidebarMenuButton>\n        </SidebarMenuItem>\n      </SidebarMenu>\n    </SidebarGroup>\n  </SidebarContent>\n  <SidebarFooter>Account</SidebarFooter>\n</Sidebar>'}>
-            <div className="sidebar-demo"><Sidebar aria-label="Main navigation"><SidebarHeader><strong>Northstar</strong></SidebarHeader><SidebarContent><SidebarGroup><SidebarGroupLabel>Workspace</SidebarGroupLabel><SidebarMenu><SidebarMenuItem><SidebarMenuButton href="#overview" aria-current="page">Overview</SidebarMenuButton></SidebarMenuItem><SidebarMenuItem><SidebarMenuButton href="#projects">Projects</SidebarMenuButton></SidebarMenuItem><SidebarMenuItem><SidebarMenuButton href="#reports">Reports</SidebarMenuButton></SidebarMenuItem></SidebarMenu></SidebarGroup><SidebarGroup><SidebarGroupLabel>Manage</SidebarGroupLabel><SidebarMenu><SidebarMenuItem><SidebarMenuButton href="#settings">Settings</SidebarMenuButton></SidebarMenuItem></SidebarMenu></SidebarGroup></SidebarContent><SidebarFooter>Signed in as <strong>Olivia</strong></SidebarFooter></Sidebar></div>
+          <ComponentSection id="sidebar" name="Sidebar" description="Area navigasi samping yang dapat dikomposisikan dengan konten dan aksi aplikasi." code={'<Sidebar aria-label="Main navigation">\n  <Sidebar.Header>Workspace</Sidebar.Header>\n  <Sidebar.Content>\n    <Sidebar.Group>\n      <Sidebar.GroupLabel>Workspace</Sidebar.GroupLabel>\n      <Sidebar.Menu>\n        <Sidebar.MenuItem>\n          <Sidebar.MenuButton href="/overview" aria-current="page">Overview</Sidebar.MenuButton>\n        </Sidebar.MenuItem>\n      </Sidebar.Menu>\n    </Sidebar.Group>\n  </Sidebar.Content>\n  <Sidebar.Footer>Account</Sidebar.Footer>\n</Sidebar>'}>
+            <div className="sidebar-demo"><Sidebar aria-label="Main navigation"><Sidebar.Header><strong>Northstar</strong></Sidebar.Header><Sidebar.Content><Sidebar.Group><Sidebar.GroupLabel>Workspace</Sidebar.GroupLabel><Sidebar.Menu><Sidebar.MenuItem><Sidebar.MenuButton href="#overview" aria-current="page">Overview</Sidebar.MenuButton></Sidebar.MenuItem><Sidebar.MenuItem><Sidebar.MenuButton href="#projects">Projects</Sidebar.MenuButton></Sidebar.MenuItem><Sidebar.MenuItem><Sidebar.MenuButton href="#reports">Reports</Sidebar.MenuButton></Sidebar.MenuItem></Sidebar.Menu></Sidebar.Group><Sidebar.Group><Sidebar.GroupLabel>Manage</Sidebar.GroupLabel><Sidebar.Menu><Sidebar.MenuItem><Sidebar.MenuButton href="#settings">Settings</Sidebar.MenuButton></Sidebar.MenuItem></Sidebar.Menu></Sidebar.Group></Sidebar.Content><Sidebar.Footer>Signed in as <strong>Olivia</strong></Sidebar.Footer></Sidebar></div>
           </ComponentSection>
           <ComponentSection id="icon-button" name="Icon button" description="Tombol aksi ringkas dengan nama aksesibel yang wajib diberikan." code={'<IconButton aria-label="Close dialog" variant="outline">\n  <CloseIcon aria-hidden="true" />\n</IconButton>'}>
             <div className="demo-row"><IconButton aria-label="Close dialog" variant="outline">×</IconButton><IconButton aria-label="More actions" variant="ghost">•••</IconButton><IconButton aria-label="Add item" size="sm">+</IconButton></div>
@@ -598,8 +468,8 @@ function Docs() {
           <ComponentSection id="link" name="Link" description="Anchor berwarna tema dengan underline dan fokus keyboard yang terlihat." code={'<Link href="/docs">Read the documentation</Link>'}>
             <p className="link-demo">Need more detail? <Link href="#getting-started">Read the getting started guide</Link>.</p>
           </ComponentSection>
-          <ComponentSection id="description-list" name="Description list" description="Menampilkan pasangan label dan nilai menggunakan elemen HTML semantik." code={'<DescriptionList>\n  <div><DescriptionTerm>Name</DescriptionTerm><DescriptionDetails>Olivia Martin</DescriptionDetails></div>\n  <div><DescriptionTerm>Status</DescriptionTerm><DescriptionDetails>Active</DescriptionDetails></div>\n</DescriptionList>'}>
-            <DescriptionList aria-label="Account details" className="description-list-demo"><div><DescriptionTerm>Name</DescriptionTerm><DescriptionDetails>Olivia Martin</DescriptionDetails></div><div><DescriptionTerm>Account status</DescriptionTerm><DescriptionDetails>Active</DescriptionDetails></div><div><DescriptionTerm>Member since</DescriptionTerm><DescriptionDetails>January 2024</DescriptionDetails></div></DescriptionList>
+          <ComponentSection id="description-list" name="Description list" description="Menampilkan pasangan label dan nilai menggunakan elemen HTML semantik." code={'<DescriptionList>\n  <div><DescriptionList.Term>Name</DescriptionList.Term><DescriptionList.Details>Olivia Martin</DescriptionList.Details></div>\n  <div><DescriptionList.Term>Status</DescriptionList.Term><DescriptionList.Details>Active</DescriptionList.Details></div>\n</DescriptionList>'}>
+            <DescriptionList aria-label="Account details" className="description-list-demo"><div><DescriptionList.Term>Name</DescriptionList.Term><DescriptionList.Details>Olivia Martin</DescriptionList.Details></div><div><DescriptionList.Term>Account status</DescriptionList.Term><DescriptionList.Details>Active</DescriptionList.Details></div><div><DescriptionList.Term>Member since</DescriptionList.Term><DescriptionList.Details>January 2024</DescriptionList.Details></div></DescriptionList>
           </ComponentSection>
           <ComponentSection id="status-indicator" name="Status indicator" description="Menggabungkan dot berwarna dan label sehingga status tidak bergantung pada warna saja." code={'<StatusIndicator variant="success">Operational</StatusIndicator>'}>
             <div className="demo-row"><StatusIndicator variant="success">Operational</StatusIndicator><StatusIndicator variant="warning">Needs review</StatusIndicator><StatusIndicator variant="danger">Unavailable</StatusIndicator><StatusIndicator>Not configured</StatusIndicator></div>

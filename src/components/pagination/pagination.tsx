@@ -23,19 +23,19 @@ const paginationLinkVariants = cva(
 
 export type PaginationLinkSize = NonNullable<VariantProps<typeof paginationLinkVariants>["size"]>;
 
-export const Pagination = forwardRef<HTMLElement, ComponentPropsWithoutRef<"nav">>(
+const PaginationRoot = forwardRef<HTMLElement, ComponentPropsWithoutRef<"nav">>(
   function Pagination({ className, "aria-label": ariaLabel = "pagination", ...props }, ref) {
     return <nav {...props} ref={ref} aria-label={ariaLabel} className={cn("mx-auto flex w-full justify-center", className)} />;
   },
 );
 
-export const PaginationContent = forwardRef<HTMLUListElement, ComponentPropsWithoutRef<"ul">>(
+const PaginationContent = forwardRef<HTMLUListElement, ComponentPropsWithoutRef<"ul">>(
   function PaginationContent({ className, ...props }, ref) {
     return <ul {...props} ref={ref} className={cn("flex flex-row items-center gap-1", className)} />;
   },
 );
 
-export const PaginationItem = forwardRef<HTMLLIElement, ComponentPropsWithoutRef<"li">>(
+const PaginationItem = forwardRef<HTMLLIElement, ComponentPropsWithoutRef<"li">>(
   function PaginationItem({ className, ...props }, ref) {
     return <li {...props} ref={ref} className={cn("", className)} />;
   },
@@ -46,7 +46,7 @@ export interface PaginationLinkProps extends ComponentPropsWithoutRef<"a"> {
   size?: PaginationLinkSize;
 }
 
-export const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>(
+const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>(
   function PaginationLink({ className, isActive = false, size = "default", ...props }, ref) {
     return (
       <a
@@ -60,7 +60,7 @@ export const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>
   },
 );
 
-export function PaginationPrevious({ className, "aria-label": ariaLabel = "Go to previous page", ...props }: Omit<PaginationLinkProps, "children">) {
+function PaginationPrevious({ className, "aria-label": ariaLabel = "Go to previous page", ...props }: Omit<PaginationLinkProps, "children">) {
   return (
     <PaginationLink {...props} aria-label={ariaLabel} className={cn("gap-1 pl-2.5", className)}>
       <span aria-hidden="true" className="flex"><IconChevronLeft size={16} /></span>
@@ -69,7 +69,7 @@ export function PaginationPrevious({ className, "aria-label": ariaLabel = "Go to
   );
 }
 
-export function PaginationNext({ className, "aria-label": ariaLabel = "Go to next page", ...props }: Omit<PaginationLinkProps, "children">) {
+function PaginationNext({ className, "aria-label": ariaLabel = "Go to next page", ...props }: Omit<PaginationLinkProps, "children">) {
   return (
     <PaginationLink {...props} aria-label={ariaLabel} className={cn("gap-1 pr-2.5", className)}>
       <span>Next</span>
@@ -78,10 +78,19 @@ export function PaginationNext({ className, "aria-label": ariaLabel = "Go to nex
   );
 }
 
-export function PaginationEllipsis({ className, ...props }: ComponentPropsWithoutRef<"span">) {
+function PaginationEllipsis({ className, ...props }: ComponentPropsWithoutRef<"span">) {
   return (
     <span {...props} aria-hidden="true" className={cn("text-muted-foreground flex size-9 items-center justify-center", className)}>
       <IconDots size={16} aria-hidden="true" /><span className="sr-only">More pages</span>
     </span>
   );
 }
+
+export const Pagination = Object.assign(PaginationRoot, {
+  Content: PaginationContent,
+  Item: PaginationItem,
+  Link: PaginationLink,
+  Previous: PaginationPrevious,
+  Next: PaginationNext,
+  Ellipsis: PaginationEllipsis,
+});

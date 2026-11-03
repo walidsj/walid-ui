@@ -1,2 +1,2 @@
-export { Avatar, AvatarFallback, AvatarImage } from "./avatar";
-export { AvatarGroup, AvatarGroupCount } from "./avatar-group";
+export { Avatar } from "./avatar";
+export { AvatarGroup } from "./avatar-group";

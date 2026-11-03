@@ -1,1 +1,1 @@
-export { InputGroup, InputGroupAddon } from "./input-group";
+export { InputGroup } from "./input-group";

@@ -1,1 +1,1 @@
-export { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
+export { Tabs } from "./tabs";

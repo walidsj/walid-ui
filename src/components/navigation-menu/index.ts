@@ -1,12 +1,1 @@
-export {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuPortal,
-  NavigationMenuPositioner,
-  NavigationMenuList,
-  NavigationMenuPopup,
-  NavigationMenuTrigger,
-  NavigationMenuViewport,
-} from "./navigation-menu";
+export { NavigationMenu } from "./navigation-menu";

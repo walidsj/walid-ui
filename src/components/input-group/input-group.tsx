@@ -1,8 +1,8 @@
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { cn } from "../../lib/cn";
 
-export const InputGroup = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
-  function InputGroup({ className, ...props }, ref) {
+const InputGroupRoot = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+  function InputGroupRoot({ className, ...props }, ref) {
     return (
       <div
         {...props}
@@ -16,7 +16,7 @@ export const InputGroup = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"d
   },
 );
 
-export const InputGroupAddon = forwardRef<HTMLSpanElement, ComponentPropsWithoutRef<"span">>(
+const InputGroupAddon = forwardRef<HTMLSpanElement, ComponentPropsWithoutRef<"span">>(
   function InputGroupAddon({ className, ...props }, ref) {
     return (
       <span
@@ -28,3 +28,5 @@ export const InputGroupAddon = forwardRef<HTMLSpanElement, ComponentPropsWithout
     );
   },
 );
+
+export const InputGroup = Object.assign(InputGroupRoot, { Addon: InputGroupAddon });

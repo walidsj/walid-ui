@@ -1,13 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Empty, EmptyDescription, EmptyTitle } from "./empty";
+import { Empty } from "./empty";
 
 describe("Empty", () => {
   it("provides a heading and description for empty content", () => {
     render(
       <Empty>
-        <EmptyTitle>No reports yet</EmptyTitle>
-        <EmptyDescription>Create a report to see it here.</EmptyDescription>
+        <Empty.Title>No reports yet</Empty.Title>
+        <Empty.Description>Create a report to see it here.</Empty.Description>
       </Empty>,
     );
 

@@ -2,13 +2,13 @@ import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 
-export const PreviewCard = BasePreviewCard.Root;
+const PreviewCardRoot = BasePreviewCard.Root;
 
-export function PreviewCardTrigger({ className, ...props }: ComponentProps<typeof BasePreviewCard.Trigger>) {
+function PreviewCardTrigger({ className, ...props }: ComponentProps<typeof BasePreviewCard.Trigger>) {
   return <BasePreviewCard.Trigger {...props} className={cn("text-link underline decoration-link/40 underline-offset-2 hover:decoration-link focus-visible:ring-ring rounded-sm outline-none focus-visible:ring-2", className)} />;
 }
 
-export function PreviewCardContent({ className, children, ...props }: ComponentProps<typeof BasePreviewCard.Popup>) {
+function PreviewCardContent({ className, children, ...props }: ComponentProps<typeof BasePreviewCard.Popup>) {
   return (
     <BasePreviewCard.Portal>
       <BasePreviewCard.Positioner sideOffset={8} className="z-50 outline-none">
@@ -20,6 +20,12 @@ export function PreviewCardContent({ className, children, ...props }: ComponentP
   );
 }
 
-export function PreviewCardArrow({ className, ...props }: ComponentProps<typeof BasePreviewCard.Arrow>) {
+function PreviewCardArrow({ className, ...props }: ComponentProps<typeof BasePreviewCard.Arrow>) {
   return <BasePreviewCard.Arrow {...props} className={cn("fill-background", className)} />;
 }
+
+export const PreviewCard = Object.assign(PreviewCardRoot, {
+  Trigger: PreviewCardTrigger,
+  Content: PreviewCardContent,
+  Arrow: PreviewCardArrow,
+});

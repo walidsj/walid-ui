@@ -1,1 +1,1 @@
-export { OTPField, OTPFieldInput, OTPFieldSeparator } from "./otp-field";
+export { OTPField } from "./otp-field";

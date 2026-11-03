@@ -1,1 +1,1 @@
-export { Empty, EmptyDescription, EmptyTitle } from "./empty";
+export { Empty } from "./empty";

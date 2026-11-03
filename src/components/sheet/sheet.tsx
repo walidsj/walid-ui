@@ -20,15 +20,15 @@ const sheetVariants = cva(
 
 export type SheetSide = NonNullable<VariantProps<typeof sheetVariants>["side"]>;
 
-export const Sheet = BaseDialog.Root;
-export const SheetTrigger = BaseDialog.Trigger;
-export const SheetClose = BaseDialog.Close;
+const SheetRoot = BaseDialog.Root;
+const SheetTrigger = BaseDialog.Trigger;
+const SheetClose = BaseDialog.Close;
 
 export interface SheetContentProps extends ComponentProps<typeof BaseDialog.Popup> {
   side?: SheetSide;
 }
 
-export function SheetContent({ className, children, side = "right", ...props }: SheetContentProps) {
+function SheetContent({ className, children, side = "right", ...props }: SheetContentProps) {
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className="fixed inset-0 z-40 bg-black/45 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
@@ -41,22 +41,32 @@ export function SheetContent({ className, children, side = "right", ...props }: 
   );
 }
 
-export function SheetTitle({ className, ...props }: ComponentProps<typeof BaseDialog.Title>) {
+function SheetTitle({ className, ...props }: ComponentProps<typeof BaseDialog.Title>) {
   return <BaseDialog.Title {...props} className={cn("text-foreground text-lg font-semibold tracking-tight", className)} />;
 }
 
-export function SheetDescription({ className, ...props }: ComponentProps<typeof BaseDialog.Description>) {
+function SheetDescription({ className, ...props }: ComponentProps<typeof BaseDialog.Description>) {
   return <BaseDialog.Description {...props} className={cn("text-muted-foreground text-sm", className)} />;
 }
 
-export const SheetHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+const SheetHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
   function SheetHeader({ className, ...props }, ref) {
     return <div {...props} ref={ref} className={cn("flex flex-col gap-1", className)} />;
   },
 );
 
-export const SheetFooter = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+const SheetFooter = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
   function SheetFooter({ className, ...props }, ref) {
     return <div {...props} ref={ref} className={cn("mt-auto flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)} />;
   },
 );
+
+export const Sheet = Object.assign(SheetRoot, {
+  Trigger: SheetTrigger,
+  Close: SheetClose,
+  Content: SheetContent,
+  Description: SheetDescription,
+  Footer: SheetFooter,
+  Header: SheetHeader,
+  Title: SheetTitle,
+});

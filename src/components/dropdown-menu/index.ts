@@ -1,7 +1,1 @@
-export {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "./dropdown-menu";
+export { DropdownMenu } from "./dropdown-menu";

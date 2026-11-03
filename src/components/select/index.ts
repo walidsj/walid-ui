@@ -1,1 +1,1 @@
-export { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "./select";
+export { Select } from "./select";

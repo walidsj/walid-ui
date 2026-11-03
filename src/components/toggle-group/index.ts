@@ -1,1 +1,1 @@
-export { ToggleGroup, ToggleGroupItem } from "./toggle-group";
+export { ToggleGroup } from "./toggle-group";

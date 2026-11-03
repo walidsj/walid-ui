@@ -1,8 +1,8 @@
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { cn } from "../../lib/cn";
 
-export const AvatarGroup = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
-  function AvatarGroup({ className, role = "group", ...props }, ref) {
+const AvatarGroupRoot = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+  function AvatarGroupRoot({ className, role = "group", ...props }, ref) {
     return (
       <div
         {...props}
@@ -14,7 +14,7 @@ export const AvatarGroup = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"
   },
 );
 
-export const AvatarGroupCount = forwardRef<HTMLSpanElement, ComponentPropsWithoutRef<"span">>(
+const AvatarGroupCount = forwardRef<HTMLSpanElement, ComponentPropsWithoutRef<"span">>(
   function AvatarGroupCount({ className, ...props }, ref) {
     return (
       <span
@@ -25,3 +25,5 @@ export const AvatarGroupCount = forwardRef<HTMLSpanElement, ComponentPropsWithou
     );
   },
 );
+
+export const AvatarGroup = Object.assign(AvatarGroupRoot, { Count: AvatarGroupCount });

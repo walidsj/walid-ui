@@ -2,18 +2,24 @@ import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 
-export function Tabs(props: ComponentProps<typeof BaseTabs.Root>) {
+function TabsRoot(props: ComponentProps<typeof BaseTabs.Root>) {
   return <BaseTabs.Root {...props} />;
 }
 
-export function TabsList({ className, ...props }: ComponentProps<typeof BaseTabs.List>) {
+function TabsList({ className, ...props }: ComponentProps<typeof BaseTabs.List>) {
   return <BaseTabs.List {...props} className={cn("bg-muted inline-flex h-9 items-center justify-center rounded-ui-md p-1", className)} />;
 }
 
-export function TabsTrigger({ className, ...props }: ComponentProps<typeof BaseTabs.Tab>) {
+function TabsTrigger({ className, ...props }: ComponentProps<typeof BaseTabs.Tab>) {
   return <BaseTabs.Tab {...props} className={cn("text-muted-foreground data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow-sm focus-visible:ring-ring inline-flex items-center justify-center rounded-ui-sm px-3 py-1 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50", className)} />;
 }
 
-export function TabsContent({ className, ...props }: ComponentProps<typeof BaseTabs.Panel>) {
+function TabsContent({ className, ...props }: ComponentProps<typeof BaseTabs.Panel>) {
   return <BaseTabs.Panel {...props} className={cn("focus-visible:ring-ring mt-2 rounded-ui-md outline-none focus-visible:ring-2", className)} />;
 }
+
+export const Tabs = Object.assign(TabsRoot, {
+  List: TabsList,
+  Trigger: TabsTrigger,
+  Content: TabsContent,
+});

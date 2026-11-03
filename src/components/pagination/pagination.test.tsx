@@ -1,36 +1,28 @@
 import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it } from "vitest";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "./pagination";
+import { Pagination } from "./pagination";
 
 describe("Pagination", () => {
   it("renders navigation landmarks with accessible labels", () => {
     render(
       <Pagination>
-        <PaginationContent>
-          <PaginationItem>
-            <PaginationPrevious href="#page-1" />
-          </PaginationItem>
-          <PaginationItem>
-            <PaginationLink href="#page-2" isActive>
+        <Pagination.Content>
+          <Pagination.Item>
+            <Pagination.Previous href="#page-1" />
+          </Pagination.Item>
+          <Pagination.Item>
+            <Pagination.Link href="#page-2" isActive>
               2
-            </PaginationLink>
-          </PaginationItem>
-          <PaginationItem>
-            <PaginationEllipsis />
-          </PaginationItem>
-          <PaginationItem>
-            <PaginationNext href="#page-3" />
-          </PaginationItem>
-        </PaginationContent>
+            </Pagination.Link>
+          </Pagination.Item>
+          <Pagination.Item>
+            <Pagination.Ellipsis />
+          </Pagination.Item>
+          <Pagination.Item>
+            <Pagination.Next href="#page-3" />
+          </Pagination.Item>
+        </Pagination.Content>
       </Pagination>,
     );
 
@@ -40,7 +32,7 @@ describe("Pagination", () => {
   });
 
   it("marks the active page and styles it as outlined", () => {
-    render(<PaginationLink href="#page-2" isActive>2</PaginationLink>);
+    render(<Pagination.Link href="#page-2" isActive>2</Pagination.Link>);
 
     const link = screen.getByRole("link", { name: "2" });
 
@@ -52,9 +44,9 @@ describe("Pagination", () => {
   it("supports small links and custom navigation labels", () => {
     render(
       <Pagination aria-label="Hasil pencarian">
-        <PaginationLink href="#page-1" size="sm">
+        <Pagination.Link href="#page-1" size="sm">
           1
-        </PaginationLink>
+        </Pagination.Link>
       </Pagination>,
     );
 

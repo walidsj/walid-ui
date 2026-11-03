@@ -3,11 +3,11 @@ import type { ComponentProps, ComponentPropsWithoutRef } from "react";
 import { forwardRef } from "react";
 import { cn } from "../../lib/cn";
 
-export const Drawer = BaseDrawer.Root;
-export const DrawerTrigger = BaseDrawer.Trigger;
-export const DrawerClose = BaseDrawer.Close;
+const DrawerRoot = BaseDrawer.Root;
+const DrawerTrigger = BaseDrawer.Trigger;
+const DrawerClose = BaseDrawer.Close;
 
-export function DrawerContent({ className, children, ...props }: ComponentProps<typeof BaseDrawer.Popup>) {
+function DrawerContent({ className, children, ...props }: ComponentProps<typeof BaseDrawer.Popup>) {
   return (
     <BaseDrawer.Portal>
       <BaseDrawer.Backdrop className="fixed inset-0 z-40 bg-black/45 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
@@ -20,22 +20,32 @@ export function DrawerContent({ className, children, ...props }: ComponentProps<
   );
 }
 
-export function DrawerTitle({ className, ...props }: ComponentProps<typeof BaseDrawer.Title>) {
+function DrawerTitle({ className, ...props }: ComponentProps<typeof BaseDrawer.Title>) {
   return <BaseDrawer.Title {...props} className={cn("text-foreground text-lg font-semibold tracking-tight", className)} />;
 }
 
-export function DrawerDescription({ className, ...props }: ComponentProps<typeof BaseDrawer.Description>) {
+function DrawerDescription({ className, ...props }: ComponentProps<typeof BaseDrawer.Description>) {
   return <BaseDrawer.Description {...props} className={cn("text-muted-foreground mt-2 text-sm", className)} />;
 }
 
-export const DrawerHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+const DrawerHeader = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
   function DrawerHeader({ className, ...props }, ref) {
     return <div {...props} ref={ref} className={cn("flex flex-col gap-1", className)} />;
   },
 );
 
-export const DrawerFooter = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+const DrawerFooter = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
   function DrawerFooter({ className, ...props }, ref) {
     return <div {...props} ref={ref} className={cn("mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)} />;
   },
 );
+
+export const Drawer = Object.assign(DrawerRoot, {
+  Trigger: DrawerTrigger,
+  Close: DrawerClose,
+  Content: DrawerContent,
+  Description: DrawerDescription,
+  Footer: DrawerFooter,
+  Header: DrawerHeader,
+  Title: DrawerTitle,
+});

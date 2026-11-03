@@ -1,8 +1,8 @@
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { cn } from "../../lib/cn";
 
-export const Empty = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
-  function Empty({ className, ...props }, ref) {
+const EmptyRoot = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+  function EmptyRoot({ className, ...props }, ref) {
     return (
       <div
         {...props}
@@ -13,14 +13,16 @@ export const Empty = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>
   },
 );
 
-export const EmptyTitle = forwardRef<HTMLHeadingElement, ComponentPropsWithoutRef<"h3">>(
+const EmptyTitle = forwardRef<HTMLHeadingElement, ComponentPropsWithoutRef<"h3">>(
   function EmptyTitle({ className, ...props }, ref) {
     return <h3 {...props} ref={ref} className={cn("text-foreground text-base font-semibold", className)} />;
   },
 );
 
-export const EmptyDescription = forwardRef<HTMLParagraphElement, ComponentPropsWithoutRef<"p">>(
+const EmptyDescription = forwardRef<HTMLParagraphElement, ComponentPropsWithoutRef<"p">>(
   function EmptyDescription({ className, ...props }, ref) {
     return <p {...props} ref={ref} className={cn("text-muted-foreground max-w-sm text-sm", className)} />;
   },
 );
+
+export const Empty = Object.assign(EmptyRoot, { Title: EmptyTitle, Description: EmptyDescription });

@@ -1,17 +1,17 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Sidebar, SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "./sidebar";
+import { Sidebar } from "./sidebar";
 
 describe("Sidebar", () => {
   it("provides navigational landmarks and marks the current page", () => {
     render(
       <Sidebar aria-label="Main navigation">
-        <SidebarGroup>
-          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
-          <SidebarMenu>
-            <SidebarMenuItem><SidebarMenuButton href="/overview" aria-current="page">Overview</SidebarMenuButton></SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroup>
+        <Sidebar.Group>
+          <Sidebar.GroupLabel>Workspace</Sidebar.GroupLabel>
+          <Sidebar.Menu>
+            <Sidebar.MenuItem><Sidebar.MenuButton href="/overview" aria-current="page">Overview</Sidebar.MenuButton></Sidebar.MenuItem>
+          </Sidebar.Menu>
+        </Sidebar.Group>
       </Sidebar>,
     );
 

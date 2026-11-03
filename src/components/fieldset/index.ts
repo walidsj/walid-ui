@@ -1,1 +1,1 @@
-export { Fieldset, FieldsetLegend } from "./fieldset";
+export { Fieldset } from "./fieldset";

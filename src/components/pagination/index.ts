@@ -1,10 +1,2 @@
-export {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "./pagination";
+export { Pagination } from "./pagination";
 export type { PaginationLinkProps, PaginationLinkSize } from "./pagination";
